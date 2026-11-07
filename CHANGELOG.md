@@ -3,6 +3,12 @@
 All notable changes to this project are documented here. Versions before 1.0.0 are of Bible Feed, from which this project is forked.
 
 
+## [1.1.1]
+
+### Changed
+- ask for a bible reader app to have been opened once, because Blue Letter Bible can not open a link until it has
+
+
 ## [1.1.0]
 
 ### Added
