@@ -1,9 +1,9 @@
-import 'package:bible_feed/manager/deeplink_in_manager.dart';
-import 'package:bible_feed/manager/json_encoding_manager.dart';
-import 'package:bible_feed/manager/share_in_manager.dart';
-import 'package:bible_feed/service/deeplink_service.dart';
-import 'package:bible_feed/service/toast_service.dart';
-import 'package:bible_feed/view/_constants.dart';
+import 'package:bible_year/manager/deeplink_in_manager.dart';
+import 'package:bible_year/manager/json_encoding_manager.dart';
+import 'package:bible_year/manager/share_in_manager.dart';
+import 'package:bible_year/service/deeplink_service.dart';
+import 'package:bible_year/service/toast_service.dart';
+import 'package:bible_year/view/_constants.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mockito/annotations.dart';
 import 'package:mockito/mockito.dart';
@@ -31,7 +31,7 @@ void main() {
     test('calls sync and shows success toast on valid deep link', () {
       when(mockDeepLinkService.uri).thenReturn(
         Uri.parse(
-          'biblefeed://risencode.com/share?${Constants.deeplinkQueryKey}=H4sIAAAAAAAAA6tWyk6tVLJSKkvMKU1VqgUAv5wYPw8AAAA=',
+          'bibleyear://app/share?${Constants.deeplinkQueryKey}=H4sIAAAAAAAAA6tWyk6tVLJSKkvMKU1VqgUAv5wYPw8AAAA=',
         ),
       );
       DeepLinkInManager(mockDeepLinkService, JsonEncodingManager(), mockShareInManager, mockToastService);
@@ -43,7 +43,7 @@ void main() {
     test('calls sync when json query parameter is not first', () {
       when(mockDeepLinkService.uri).thenReturn(
         Uri.parse(
-          'biblefeed://risencode.com/share?foo=bar&${Constants.deeplinkQueryKey}=H4sIAAAAAAAAA6tWyk6tVLJSKkvMKU1VqgUAv5wYPw8AAAA=',
+          'bibleyear://app/share?foo=bar&${Constants.deeplinkQueryKey}=H4sIAAAAAAAAA6tWyk6tVLJSKkvMKU1VqgUAv5wYPw8AAAA=',
         ),
       );
       DeepLinkInManager(mockDeepLinkService, JsonEncodingManager(), mockShareInManager, mockToastService);
@@ -53,7 +53,7 @@ void main() {
     });
 
     test('shows error toast on invalid deep link', () {
-      when(mockDeepLinkService.uri).thenReturn(Uri.parse('biblefeed://risencode.com/share?wrongkey=value'));
+      when(mockDeepLinkService.uri).thenReturn(Uri.parse('bibleyear://app/share?wrongkey=value'));
       DeepLinkInManager(mockDeepLinkService, JsonEncodingManager(), mockShareInManager, mockToastService);
       verify(mockToastService.showError(any)).called(1);
       verifyNever(mockToastService.showOk(any));

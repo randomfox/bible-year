@@ -1,10 +1,10 @@
-import 'package:bible_feed/manager/catchup_manager.dart';
-import 'package:bible_feed/manager/feeds_manager.dart';
-import 'package:bible_feed/manager/share_in_manager.dart';
-import 'package:bible_feed/manager/feed_manager.dart';
-import 'package:bible_feed/model/feed.dart';
-import 'package:bible_feed/model/share_dto.dart';
-import 'package:bible_feed/service/app_service.dart';
+import 'package:bible_year/manager/catchup_manager.dart';
+import 'package:bible_year/manager/feed_manager.dart';
+import 'package:bible_year/manager/feeds_manager.dart';
+import 'package:bible_year/manager/share_in_manager.dart';
+import 'package:bible_year/model/feed.dart';
+import 'package:bible_year/model/share_dto.dart';
+import 'package:bible_year/service/app_service.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mockito/annotations.dart';
 import 'package:mockito/mockito.dart';
@@ -12,12 +12,7 @@ import 'package:mockito/mockito.dart';
 import '../test_data.dart';
 import 'share_in_manager_test.mocks.dart';
 
-@GenerateNiceMocks([
-  MockSpec<AppService>(),
-  MockSpec<CatchupManager>(),
-  MockSpec<FeedManager>(),
-  MockSpec<FeedsManager>(),
-])
+@GenerateNiceMocks([MockSpec<AppService>(), MockSpec<CatchupManager>(), MockSpec<FeedManager>(), MockSpec<FeedsManager>()])
 void main() {
   late MockAppService mockAppService;
   late MockCatchupManager mockCatchupManager;
@@ -27,15 +22,25 @@ void main() {
   final version = '1.2.3';
   final virtualAllDoneDate = DateTime(2025, 12, 30);
 
-  setUpAll(() {
-    provideDummy(rl0);
-  });
+  String json(int day, List<Feed> feedList, {String? withVersion, bool isSplit = true}) => ShareDto(
+    isSplit: isSplit,
+    day: day,
+    feedList: feedList,
+    version: withVersion ?? version,
+    virtualAllDoneDate: virtualAllDoneDate,
+  ).toJson();
+
+  void verifyNothingChanged() {
+    verifyNever(mockCatchupManager.virtualAllDoneDate = any);
+    verifyNever(mockFeedsManager.setShared(isSplit: anyNamed('isSplit'), day: anyNamed('day')));
+  }
 
   setUp(() {
     mockAppService = MockAppService();
     mockCatchupManager = MockCatchupManager();
     mockFeedsManager = MockFeedsManager();
-    testee = ShareInManager(mockAppService, mockCatchupManager, mockFeedsManager);
+    when(mockAppService.version).thenReturn(version);
+    testee = ShareInManager(mockAppService, mockCatchupManager, mockFeedsManager, testPlans);
   });
 
   test('sync throws exception on null or empty JSON', () {
@@ -48,27 +53,16 @@ void main() {
   });
 
   test('sync throws exception on mismatched version', () {
-    final feed = Feed(bookKey: b0.key, chapter: 1);
-    final shareDto = ShareDto(version: 'wrong_version', feedList: [feed], virtualAllDoneDate: virtualAllDoneDate);
-    final json = shareDto.toJson();
-    when(mockAppService.version).thenReturn('correct_version');
-    expect(() => testee.sync(json), throwsException);
+    final feed = Feed(bookKey: b1.key, chapter: 2);
+    expect(() => testee.sync(json(1, [feed], withVersion: 'wrong_version')), throwsException);
+    verifyNothingChanged();
   });
 
-  test('sync updates feed states and CatchupManager.virtualAllDoneDate on valid JSON with matching version', () {
-    final feed1 = Feed(bookKey: b0.key, chapter: 1);
-    final feed2 = Feed(bookKey: b1.key, chapter: 2);
-    final shareDto = ShareDto(feedList: [feed1, feed2], version: version, virtualAllDoneDate: virtualAllDoneDate);
-    final json = shareDto.toJson();
+  test('sync updates the day, feed states and CatchupManager.virtualAllDoneDate on valid JSON', () {
+    final feed1 = Feed(bookKey: b1.key, chapter: 2, verse: 6, isRead: true, dateModified: DateTime(2025, 12, 30, 1));
+    final feed2 = Feed(bookKey: b1.key, chapter: 3, dateModified: DateTime(2025, 12, 30, 2));
     final mockFeed1 = MockFeedManager();
     final mockFeed2 = MockFeedManager();
-
-    when(mockAppService.version).thenReturn(version);
-    when(mockCatchupManager.virtualAllDoneDate).thenReturn(virtualAllDoneDate);
-    when(mockFeed1.readingList).thenReturn(rl0);
-    when(mockFeed2.readingList).thenReturn(rl1);
-    when(mockFeed1.book).thenReturn(b0);
-    when(mockFeed2.book).thenReturn(b1);
     when(mockFeedsManager.feedManagers).thenReturn([mockFeed1, mockFeed2]);
 
     // AI fails to improve this code!?
@@ -77,56 +71,38 @@ void main() {
       capturedDate = invocation.positionalArguments[0] as DateTime;
     });
 
-    testee.sync(json);
+    testee.sync(json(2, [feed1, feed2]));
 
-    verify(mockFeed1.feed = feed1).called(1);
-    verify(mockFeed2.feed = feed2).called(1);
+    verify(mockFeedsManager.setShared(isSplit: true, day: 2)).called(1);
+    expect(verify(mockFeed1.feed = captureAny).captured.single.verse, 6);
+    expect(verify(mockFeed2.feed = captureAny).captured.single.chapter, 3);
     expect(capturedDate?.millisecondsSinceEpoch, virtualAllDoneDate.millisecondsSinceEpoch);
   });
 
-  test('sync rejects unknown book key and does not mutate any feed', () {
-    final invalidFeed = Feed(bookKey: 'unknown', chapter: 1);
-    final validFeed = Feed(bookKey: b1.key, chapter: 2);
-    final shareDto = ShareDto(
-      feedList: [invalidFeed, validFeed],
-      version: version,
-      virtualAllDoneDate: virtualAllDoneDate,
-    );
-    final json = shareDto.toJson();
-    final mockFeed1 = MockFeedManager();
-    final mockFeed2 = MockFeedManager();
-
-    when(mockAppService.version).thenReturn(version);
-    when(mockFeed1.readingList).thenReturn(rl0);
-    when(mockFeed2.readingList).thenReturn(rl1);
-    when(mockFeedsManager.feedManagers).thenReturn([mockFeed1, mockFeed2]);
-
-    expect(() => testee.sync(json), throwsException);
-    verifyNever(mockFeed1.feed = any);
-    verifyNever(mockFeed2.feed = any);
-    verifyNever(mockCatchupManager.virtualAllDoneDate = any);
+  test('sync validates against the plan of the sender', () {
+    final wholeFeed = Feed(bookKey: b1.key, chapter: 3);
+    final mockFeed = MockFeedManager();
+    when(mockFeedsManager.feedManagers).thenReturn([mockFeed]);
+    testee.sync(json(2, [wholeFeed], isSplit: false));
+    verify(mockFeedsManager.setShared(isSplit: false, day: 2)).called(1);
+    expect(() => testee.sync(json(2, [wholeFeed], isSplit: true)), throwsException);
   });
 
-  test('sync validates all feeds before mutating any state', () {
-    final validFeed = Feed(bookKey: b0.key, chapter: 1);
-    final invalidFeed = Feed(bookKey: b1.key, chapter: 99);
-    final shareDto = ShareDto(
-      feedList: [validFeed, invalidFeed],
-      version: version,
-      virtualAllDoneDate: virtualAllDoneDate,
-    );
-    final json = shareDto.toJson();
-    final mockFeed1 = MockFeedManager();
-    final mockFeed2 = MockFeedManager();
+  test('sync rejects a day outside the plan', () {
+    expect(() => testee.sync(json(3, [Feed(bookKey: b1.key, chapter: 2)])), throwsException);
+    expect(() => testee.sync(json(-1, [Feed(bookKey: b1.key, chapter: 2)])), throwsException);
+    verifyNothingChanged();
+  });
 
-    when(mockAppService.version).thenReturn(version);
-    when(mockFeed1.readingList).thenReturn(rl0);
-    when(mockFeed2.readingList).thenReturn(rl1);
-    when(mockFeedsManager.feedManagers).thenReturn([mockFeed1, mockFeed2]);
+  test('sync rejects the wrong number of readings', () {
+    expect(() => testee.sync(json(1, [])), throwsException);
+    verifyNothingChanged();
+  });
 
-    expect(() => testee.sync(json), throwsException);
-    verifyNever(mockFeed1.feed = any);
-    verifyNever(mockFeed2.feed = any);
-    verifyNever(mockCatchupManager.virtualAllDoneDate = any);
+  test('sync rejects readings which are not those of the day', () {
+    expect(() => testee.sync(json(1, [Feed(bookKey: 'unknown', chapter: 2)])), throwsException);
+    expect(() => testee.sync(json(1, [Feed(bookKey: b1.key, chapter: 99)])), throwsException);
+    expect(() => testee.sync(json(1, [Feed(bookKey: b1.key, chapter: 2, verse: 6)])), throwsException);
+    verifyNothingChanged();
   });
 }

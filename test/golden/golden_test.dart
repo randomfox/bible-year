@@ -1,12 +1,10 @@
 import 'package:alchemist/alchemist.dart';
-import 'package:bible_feed/injectable.dart';
-import 'package:bible_feed/manager/feed_manager.dart';
-import 'package:bible_feed/manager/feed_store_manager.dart';
-import 'package:bible_feed/model/reading_lists.dart';
-import 'package:bible_feed/view/app.dart';
-import 'package:bible_feed/view/book_chapter_dialog.dart';
-import 'package:bible_feed/view/settings.dart';
-import 'package:bible_feed/view/share.dart';
+import 'package:bible_year/injectable.dart';
+import 'package:bible_year/manager/feeds_manager.dart';
+import 'package:bible_year/view/app.dart';
+import 'package:bible_year/view/book_chapter_dialog.dart';
+import 'package:bible_year/view/settings.dart';
+import 'package:bible_year/view/share.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -20,14 +18,13 @@ class Scenario {
   final List<Size> constraints;
 }
 
-final epistles2 = sl<ReadingLists>()[3];
-final state = sl<FeedStoreManager>().load(epistles2);
+final reading = sl<FeedsManager>().readingPlan.readingsOn(0).first;
 final deviceConstraints = [const Size(360, 720), const Size(720, 360), const Size(180, 360), const Size(834, 1194)];
 final dialogConstraints = [const Size(300, 600), const Size(600, 300), const Size(200, 300), const Size(500, 900)];
 
 final scenarios = {
   'home': Scenario(App(), deviceConstraints),
-  'book_chapter_dialog': Scenario(BookChapterDialog(FeedManager(epistles2, state)), dialogConstraints),
+  'book_chapter_dialog': Scenario(BookChapterDialog(reading), dialogConstraints),
   'settings': Scenario(Settings(), deviceConstraints),
   'share': Scenario(Share(), deviceConstraints),
 };
@@ -38,7 +35,6 @@ Future<void> main() async {
   await configureDependencies(environment: 'golden');
   WidgetsApp.debugAllowBannerOverride = false; // hide the debug banner
 
-  Helper.enableVerseScopes();
   Helper.initialiseFeeds();
 
   scenarios.forEach((name, scenario) {

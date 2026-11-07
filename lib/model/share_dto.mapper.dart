@@ -25,6 +25,10 @@ class ShareDtoMapper extends ClassMapperBase<ShareDto> {
 
   static String _$version(ShareDto v) => v.version;
   static const Field<ShareDto, String> _f$version = Field('version', _$version);
+  static bool _$isSplit(ShareDto v) => v.isSplit;
+  static const Field<ShareDto, bool> _f$isSplit = Field('isSplit', _$isSplit);
+  static int _$day(ShareDto v) => v.day;
+  static const Field<ShareDto, int> _f$day = Field('day', _$day);
   static List<Feed> _$feedList(ShareDto v) => v.feedList;
   static const Field<ShareDto, List<Feed>> _f$feedList = Field(
     'feedList',
@@ -39,6 +43,8 @@ class ShareDtoMapper extends ClassMapperBase<ShareDto> {
   @override
   final MappableFields<ShareDto> fields = const {
     #version: _f$version,
+    #isSplit: _f$isSplit,
+    #day: _f$day,
     #feedList: _f$feedList,
     #virtualAllDoneDate: _f$virtualAllDoneDate,
   };
@@ -46,6 +52,8 @@ class ShareDtoMapper extends ClassMapperBase<ShareDto> {
   static ShareDto _instantiate(DecodingData data) {
     return ShareDto(
       version: data.dec(_f$version),
+      isSplit: data.dec(_f$isSplit),
+      day: data.dec(_f$day),
       feedList: data.dec(_f$feedList),
       virtualAllDoneDate: data.dec(_f$virtualAllDoneDate),
     );
@@ -111,6 +119,8 @@ abstract class ShareDtoCopyWith<$R, $In extends ShareDto, $Out>
   ListCopyWith<$R, Feed, FeedCopyWith<$R, Feed, Feed>> get feedList;
   $R call({
     String? version,
+    bool? isSplit,
+    int? day,
     List<Feed>? feedList,
     DateTime? virtualAllDoneDate,
   });
@@ -135,11 +145,15 @@ class _ShareDtoCopyWithImpl<$R, $Out>
   @override
   $R call({
     String? version,
+    bool? isSplit,
+    int? day,
     List<Feed>? feedList,
     DateTime? virtualAllDoneDate,
   }) => $apply(
     FieldCopyWithData({
       if (version != null) #version: version,
+      if (isSplit != null) #isSplit: isSplit,
+      if (day != null) #day: day,
       if (feedList != null) #feedList: feedList,
       if (virtualAllDoneDate != null) #virtualAllDoneDate: virtualAllDoneDate,
     }),
@@ -147,6 +161,8 @@ class _ShareDtoCopyWithImpl<$R, $Out>
   @override
   ShareDto $make(CopyWithData data) => ShareDto(
     version: data.get(#version, or: $value.version),
+    isSplit: data.get(#isSplit, or: $value.isSplit),
+    day: data.get(#day, or: $value.day),
     feedList: data.get(#feedList, or: $value.feedList),
     virtualAllDoneDate: data.get(
       #virtualAllDoneDate,

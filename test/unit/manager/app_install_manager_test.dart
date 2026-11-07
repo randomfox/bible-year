@@ -1,7 +1,7 @@
-import 'package:bible_feed/manager/app_install_manager.dart';
-import 'package:bible_feed/manager/bible_reader_launch_manager.dart';
-import 'package:bible_feed/manager/bible_reader_link_manager.dart';
-import 'package:bible_feed/service/platform_event_service.dart';
+import 'package:bible_year/manager/app_install_manager.dart';
+import 'package:bible_year/manager/bible_reader_launch_manager.dart';
+import 'package:bible_year/manager/bible_reader_link_manager.dart';
+import 'package:bible_year/service/platform_event_service.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mockito/annotations.dart';

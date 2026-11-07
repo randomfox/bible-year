@@ -1,15 +1,13 @@
-import 'package:bible_feed/manager/feeds_manager.dart';
-import 'package:bible_feed/view/app_base.dart';
-import 'package:bible_feed/view/feed.dart';
+import 'package:bible_year/manager/feeds_manager.dart';
+import 'package:bible_year/view/app_base.dart';
+import 'package:bible_year/view/feed.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:watch_it/watch_it.dart';
 
-void expectBookAndChapter(String expectedBookName, int expectedChapter) =>
-    expectText('$expectedBookName $expectedChapter');
+void expectDay(int expectedDay) => expectText('Day $expectedDay of 365');
 
-void expectChapters(int expectedValue, {int count = 10}) =>
-    expect(find.textContaining(expectedValue.toString()), findsExactly(count));
+String readingKey(int index) => sl<FeedsManager>().feedManagers[index].reading.key;
 
 void expectNotInteractiveByKey(String value) => expect(find.byKey(Key(value)).hitTestable(), findsNothing);
 
@@ -31,7 +29,7 @@ extension AppTestHelper on WidgetTester {
     WidgetsFlutterBinding.ensureInitialized();
     runApp(AppBase());
     await pumpAndSettle();
-    expectChapters(1);
+    expectDay(1);
   }
 
   Future scrollToLastBook() async => await scrollToLastItem('book_wheel');
@@ -58,7 +56,7 @@ extension AppTestHelper on WidgetTester {
     await tapText(text);
   }
 
-  Future tapAllLists() async {
+  Future tapAllFeeds() async {
     var feedCards = find.byType(Feed).evaluate();
     for (var el in feedCards) {
       await tapAt(getCenter(find.byWidget(el.widget)));

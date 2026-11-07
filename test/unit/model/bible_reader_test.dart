@@ -1,6 +1,6 @@
-import 'package:bible_feed/model/bible_reader_key.dart';
-import 'package:bible_feed/model/book_key_externaliser.dart';
-import 'package:bible_feed/model/url_template.dart';
+import 'package:bible_year/model/bible_reader_key.dart';
+import 'package:bible_year/model/book_key_externaliser.dart';
+import 'package:bible_year/model/url_template.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../test_data.dart';

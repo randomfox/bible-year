@@ -1,6 +1,6 @@
-import 'package:bible_feed/manager/deeplink_out_manager.dart';
-import 'package:bible_feed/manager/json_encoding_manager.dart';
-import 'package:bible_feed/manager/share_out_manager.dart';
+import 'package:bible_year/manager/deeplink_out_manager.dart';
+import 'package:bible_year/manager/json_encoding_manager.dart';
+import 'package:bible_year/manager/share_out_manager.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mockito/annotations.dart';
 import 'package:mockito/mockito.dart';
@@ -25,7 +25,7 @@ void main() {
       final json = '{"key":"value"}';
       when(mockShareOutManager.getJson()).thenReturn(json);
       when(mockJsonEncodingManager.encode(json)).thenReturn(Uri.encodeComponent(json));
-      expect(testee.getUrl(), 'biblefeed://risencode.com/share?json=%7B%22key%22%3A%22value%22%7D');
+      expect(testee.getUrl(), 'bibleyear://app/share?json=%7B%22key%22%3A%22value%22%7D');
     });
   });
 }

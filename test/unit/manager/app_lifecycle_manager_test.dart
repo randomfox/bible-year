@@ -1,5 +1,5 @@
-import 'package:bible_feed/manager/app_lifecycle_manager.dart';
-import 'package:bible_feed/model/priority.dart';
+import 'package:bible_year/manager/app_lifecycle_manager.dart';
+import 'package:bible_year/model/priority.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 

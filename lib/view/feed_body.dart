@@ -25,8 +25,8 @@ class FeedBody extends StatelessWidget {
   build(context) {
     return InkWell(
       enableFeedback: false,
-      key: ValueKey(feedManager.book.key),
-      onLongPress: () => context.showDialogWithBlurBackground(BookChapterDialog(feedManager)),
+      key: ValueKey(feedManager.reading.key),
+      onLongPress: () => context.showDialogWithBlurBackground(BookChapterDialog(feedManager.reading)),
       onTap: () => _handleTap(context),
       child: LayoutBuilder(
         builder: (_, BoxConstraints c) {
@@ -37,7 +37,6 @@ class FeedBody extends StatelessWidget {
             mainAxisSize: .min,
             children: [
               Visibility(visible: isVisible, child: FeedTitleBar(feedManager)),
-              LinearProgressIndicator(backgroundColor: context.colorScheme.surface, value: feedManager.progress),
               DefaultTextStyle.merge(style: TextStyle(fontSize: fontSize), child: FeedBookChapter(feedManager)),
             ],
           );

@@ -20,7 +20,7 @@ class AutoAdvanceManager with ChangeNotifier {
   }
 
   void _maybeAdvance() {
-    if (_feedsAdvanceManager.maybeAdvance() == FeedsAdvanceState.listsAdvanced) {
+    if (_feedsAdvanceManager.maybeAdvance() == FeedsAdvanceState.dayAdvanced) {
       notifyListeners();
     }
   }

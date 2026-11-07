@@ -4,24 +4,19 @@ import 'package:injectable/injectable.dart';
 
 import '../model/feeds_advance_state.dart';
 import '../service/date_time_service.dart';
-import 'feed_advance_manager.dart';
-import 'feed_manager.dart';
 import 'feeds_manager.dart';
 
 @lazySingleton
 class FeedsAdvanceManager with ChangeNotifier {
   final DateTimeService _dateTimeService;
-  final FeedAdvanceManager _feedAdvanceManager;
   final FeedsManager _feedsManager;
 
-  FeedsAdvanceManager(this._dateTimeService, this._feedAdvanceManager, this._feedsManager);
+  FeedsAdvanceManager(this._dateTimeService, this._feedsManager);
 
   FeedsAdvanceState advance() {
-    for (FeedManager fm in _feedsManager.feedManagers) {
-      _feedAdvanceManager.advance(fm);
-    }
+    _feedsManager.advanceDay();
     notifyListeners();
-    return FeedsAdvanceState.listsAdvanced;
+    return FeedsAdvanceState.dayAdvanced;
   }
 
   FeedsAdvanceState maybeAdvance() {

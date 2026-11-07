@@ -22,7 +22,7 @@ class Share extends StatelessWidget {
           children: [
             Text(
               textAlign: .center,
-              'Scan this QR-code to share the reading state with another device running Bible Feed version ${sl<AppService>().version}.',
+              'Scan this QR-code to share the reading state with another device running Bible Year version ${sl<AppService>().version}.',
             ),
             Flexible(
               child: Padding(

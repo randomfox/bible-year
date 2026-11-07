@@ -1,7 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:bible_feed/manager/priority_notifier.dart';
-import 'package:bible_feed/model/priority.dart';
+import 'package:bible_year/manager/priority_notifier.dart';
+import 'package:bible_year/model/priority.dart';
 
 class TestNotifier with ChangeNotifier, PriorityNotifier {}
 

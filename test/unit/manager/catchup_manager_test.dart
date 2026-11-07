@@ -1,16 +1,17 @@
-import 'package:bible_feed/manager/app_lifecycle_manager.dart';
-import 'package:bible_feed/manager/catchup_manager.dart';
-import 'package:bible_feed/manager/feed_manager.dart';
-import 'package:bible_feed/manager/feeds_advance_manager.dart';
-import 'package:bible_feed/manager/feeds_manager.dart';
-import 'package:bible_feed/manager/midnight_manager.dart';
-import 'package:bible_feed/manager/priority_notifier.dart';
-import 'package:bible_feed/model/catchup_setting.dart';
-import 'package:bible_feed/model/feed.dart';
-import 'package:bible_feed/model/feeds_advance_state.dart';
-import 'package:bible_feed/model/priority.dart';
-import 'package:bible_feed/service/date_time_service.dart';
-import 'package:bible_feed/service/store_service.dart';
+import 'package:bible_year/manager/app_lifecycle_manager.dart';
+import 'package:bible_year/manager/catchup_manager.dart';
+import 'package:bible_year/manager/feed_manager.dart';
+import 'package:bible_year/manager/feeds_advance_manager.dart';
+import 'package:bible_year/manager/feeds_manager.dart';
+import 'package:bible_year/manager/midnight_manager.dart';
+import 'package:bible_year/manager/priority_notifier.dart';
+import 'package:bible_year/model/catchup_setting.dart';
+import 'package:bible_year/model/feed.dart';
+import 'package:bible_year/model/feeds_advance_state.dart';
+import 'package:bible_year/model/priority.dart';
+import 'package:bible_year/model/reading_plan.dart';
+import 'package:bible_year/service/date_time_service.dart';
+import 'package:bible_year/service/store_service.dart';
 import 'package:dartx/dartx.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -47,6 +48,9 @@ class FakeStoreService implements StoreService {
 
   @override
   T? get<T>(String key) => values[key] as T?;
+
+  @override
+  Future<void> remove(String key) async => values.remove(key);
 
   @override
   Future<void> set<T>(String key, T value) async {
@@ -97,6 +101,28 @@ class FakeFeedsManager extends ChangeNotifier implements FeedsManager {
   });
 
   @override
+  int day = 0;
+
+  @override
+  double get progress => 0;
+
+  @override
+  bool get isSplit => false;
+
+  @override
+  ReadingPlan get readingPlan => throw UnimplementedError();
+
+  @override
+  void setShared({required bool isSplit, required int day}) {}
+
+  @override
+  void advanceDay() {}
+
+  // pretend that each following day has 10 chapters
+  @override
+  int chaptersToReadWithNextDays(int days) => chaptersToRead + days * 10;
+
+  @override
   List<FeedManager> feedManagers;
 
   @override
@@ -119,7 +145,7 @@ class FakeFeedsAdvanceManager extends ChangeNotifier implements FeedsAdvanceMana
   }
 
   @override
-  FeedsAdvanceState advance() => FeedsAdvanceState.listsAdvanced;
+  FeedsAdvanceState advance() => FeedsAdvanceState.dayAdvanced;
 
   @override
   FeedsAdvanceState maybeAdvance() => FeedsAdvanceState.notAllRead;
@@ -140,8 +166,7 @@ void main() {
 
   final today = DateTime.now().date;
   final feedManagers = List.generate(10, (index) {
-    final rl = index.isEven ? rl0 : rl1;
-    return FeedManager(rl, Feed(bookKey: rl[0].key));
+    return FeedManager(r0, Feed(bookKey: r0.book.key));
   });
 
   setUp(() {

@@ -1,8 +1,8 @@
-# Bible Feed privacy policy
+# Bible Year privacy policy
 
 ## Overview
 
-Welcome to the Bible Feed app for Android and iOS!
+Welcome to the Bible Year app for Android and iOS!
 
 This is an open-source app. The source code is available on GitHub under the GPL 3 license.
 

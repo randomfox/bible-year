@@ -10,7 +10,7 @@ import 'feed_semantics.dart';
 
 class Feed extends WatchingWidget {
   final FeedManager feedManager;
-  const Feed(this.feedManager);
+  Feed(this.feedManager) : super(key: ValueKey('feed_${feedManager.reading.key}'));
 
   @override
   build(context) {

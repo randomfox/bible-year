@@ -1,8 +1,9 @@
-import 'package:bible_feed/manager/midnight_manager.dart';
-import 'package:bible_feed/manager/stub/stub_midnight_manager.dart';
-import 'package:bible_feed/model/catchup_setting.dart';
-import 'package:bible_feed/service/date_time_service.dart';
-import 'package:bible_feed/service/stub/stub_date_time_service.dart';
+import 'package:bible_year/manager/feeds_manager.dart';
+import 'package:bible_year/manager/midnight_manager.dart';
+import 'package:bible_year/manager/stub/stub_midnight_manager.dart';
+import 'package:bible_year/model/catchup_setting.dart';
+import 'package:bible_year/service/date_time_service.dart';
+import 'package:bible_year/service/stub/stub_date_time_service.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:watch_it/watch_it.dart';
 
@@ -10,6 +11,9 @@ import '_helper.dart';
 
 final catchupFabKey = 'catchup_fab';
 final catchupSetting = sl<CatchupSetting>();
+
+int readingsOn(int day) => sl<FeedsManager>().readingPlan.readingsOn(day).length;
+
 final stubDateTimeService = sl<DateTimeService>() as StubDateTimeService;
 final stubMidnightManager = sl<MidnightManager>() as StubMidnightManager;
 

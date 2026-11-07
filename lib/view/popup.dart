@@ -34,13 +34,19 @@ class _PopupState<T extends PopupManager> extends State<Popup<T>> {
         return BackdropFilter(
           // ignore: no-equal-arguments, x and y must be equal
           filter: .blur(sigmaX: Constants.blurSigma, sigmaY: Constants.blurSigma),
-          child: Container(
-            decoration: BoxDecoration(
-              color: _popupManager.getBackgroundColor(),
-              borderRadius: const .vertical(top: Constants.defaultBorderRadius),
-            ),
-            padding: Constants.defaultPadding,
-            child: PopupBody<T>(),
+          // refresh an open popup when it is requested again, as its text depends on the day
+          child: ListenableBuilder(
+            listenable: _popupManager,
+            builder: (_, _) {
+              return Container(
+                decoration: BoxDecoration(
+                  color: _popupManager.getBackgroundColor(),
+                  borderRadius: const .vertical(top: Constants.defaultBorderRadius),
+                ),
+                padding: Constants.defaultPadding,
+                child: PopupBody<T>(),
+              );
+            },
           ),
         );
       },

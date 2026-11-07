@@ -1,1 +1,1 @@
-enum FeedsAdvanceState { notAllRead, allReadAwaitingTomorrow, listsAdvanced }
+enum FeedsAdvanceState { notAllRead, allReadAwaitingTomorrow, dayAdvanced }

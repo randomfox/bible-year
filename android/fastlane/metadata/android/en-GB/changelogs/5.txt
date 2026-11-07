@@ -1,2 +1,0 @@
-Changed
-- increase font size when space permits

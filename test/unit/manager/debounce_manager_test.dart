@@ -1,4 +1,4 @@
-import 'package:bible_feed/manager/debounce_manager.dart';
+import 'package:bible_year/manager/debounce_manager.dart';
 import 'package:dartx/dartx.dart';
 import 'package:fake_async/fake_async.dart';
 import 'package:flutter_test/flutter_test.dart';

@@ -1,4 +1,4 @@
-import 'package:bible_feed/injectable.dart';
+import 'package:bible_year/injectable.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
 
@@ -16,7 +16,7 @@ Future runCatchupTest() async {
 
     /// test on fresh install, should alert tomorrow if unread
     await t.advanceDay();
-    await t.testCatchupPopup('1 day', 20, isReset: true);
+    await t.testCatchupPopup('1 day', readingsOn(0) + readingsOn(1), isReset: true);
     await t.setAllFeedsAsRead();
 
     /// test fall behind then catch up
@@ -24,19 +24,19 @@ Future runCatchupTest() async {
     await t.advanceDay();
     expectNotInteractiveByKey(catchupFabKey);
     await t.advanceDay();
-    await t.testCatchupPopup('1 day', 20);
-    await t.tapByKey('mat');
-    await t.tapByKey('gen');
+    await t.testCatchupPopup('1 day', readingsOn(1) + readingsOn(2));
+    await t.tapByKey(readingKey(0));
+    await t.tapByKey(readingKey(1));
     await t.advanceDay();
-    await t.testCatchupPopup('2 days', 28);
+    await t.testCatchupPopup('2 days', readingsOn(1) - 2 + readingsOn(2) + readingsOn(3));
     await t.setAllFeedsAsRead();
-    await t.testAllDoneButStillBehindPopup(20);
+    await t.testAllDoneButStillBehindPopup(readingsOn(2) + readingsOn(3));
     await t.setAllFeedsAsRead();
-    await t.testAllDoneButStillBehindPopup(10);
+    await t.testAllDoneButStillBehindPopup(readingsOn(3));
 
     /// test disable then enable setting should clear alert
     await t.advanceDay();
-    await t.testCatchupPopup('1 day', 20);
+    await t.testCatchupPopup('1 day', readingsOn(3) + readingsOn(4));
     await t.testSettingManager(false);
     await t.testSettingManager(true);
   });

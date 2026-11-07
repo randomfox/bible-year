@@ -26,13 +26,13 @@ class FeedTitleBar extends WatchingWidget {
         Expanded(
           child: Padding(
             padding: const EdgeInsets.only(left: 8.0),
-            child: Text(feedManager.readingList.name, style: const TextStyle(fontSize: 18), overflow: .ellipsis),
+            child: Text('${feedManager.reading.words} words', style: const TextStyle(fontSize: 16), overflow: .ellipsis),
           ),
         ),
         IconButton(
-          key: Key(feedManager.readingList.key), // for screenshot generator
+          key: Key('go_to_day_${feedManager.reading.key}'), // for screenshot generator
           icon: const Icon(Icons.unfold_more),
-          onPressed: () => context.showDialogWithBlurBackground(BookChapterDialog(feedManager)),
+          onPressed: () => context.showDialogWithBlurBackground(BookChapterDialog(feedManager.reading)),
         ),
       ],
     );

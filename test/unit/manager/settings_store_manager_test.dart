@@ -1,8 +1,8 @@
-import 'package:bible_feed/manager/settings_store_manager.dart';
-import 'package:bible_feed/model/catchup_setting.dart';
-import 'package:bible_feed/model/chapter_split_setting.dart';
-import 'package:bible_feed/model/haptic_setting.dart';
-import 'package:bible_feed/service/store_service.dart';
+import 'package:bible_year/manager/settings_store_manager.dart';
+import 'package:bible_year/model/catchup_setting.dart';
+import 'package:bible_year/model/chapter_split_setting.dart';
+import 'package:bible_year/model/haptic_setting.dart';
+import 'package:bible_year/service/store_service.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mockito/annotations.dart';
 import 'package:mockito/mockito.dart';

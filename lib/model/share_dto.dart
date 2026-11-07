@@ -8,9 +8,17 @@ part 'share_dto.mapper.dart';
 @immutable
 @MappableClass()
 class ShareDto with ShareDtoMappable {
-  ShareDto({required this.version, required this.feedList, required this.virtualAllDoneDate});
+  ShareDto({
+    required this.version,
+    required this.isSplit,
+    required this.day,
+    required this.feedList,
+    required this.virtualAllDoneDate,
+  });
 
   final String version;
+  final bool isSplit;
+  final int day;
   final List<Feed> feedList;
   final DateTime virtualAllDoneDate;
 }

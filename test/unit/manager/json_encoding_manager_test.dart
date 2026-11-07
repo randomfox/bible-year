@@ -1,4 +1,4 @@
-import 'package:bible_feed/manager/json_encoding_manager.dart';
+import 'package:bible_year/manager/json_encoding_manager.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {

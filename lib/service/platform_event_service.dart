@@ -14,7 +14,7 @@ abstract class PlatformEventService with ChangeNotifier {}
 class ProductionPlatformEventService extends PlatformEventService {
   ProductionPlatformEventService(PlatformService platformService) {
     if (platformService.isIOS) return; // IOS cannot detect app (un)install events.
-    const EventChannel('com.risencode.bible_feed/app_install_events').receiveBroadcastStream().listen((event) {
+    const EventChannel('dev.micahfox.bible_year/app_install_events').receiveBroadcastStream().listen((event) {
       Log.info(event);
       notifyListeners();
     });

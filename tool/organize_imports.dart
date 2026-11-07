@@ -4,7 +4,7 @@ import 'dart:io';
 
 import 'package:path/path.dart' as p;
 
-const _packageName = 'bible_feed';
+const _packageName = 'bible_year';
 const _libDir = 'lib';
 const _ignoreSuffixes = <String>['.config.dart', '.injectable.dart', '.mapper.dart'];
 final _libDirPath = Directory(_libDir).absolute.path;

@@ -3,19 +3,20 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:watch_it/watch_it.dart';
 
-import '../manager/feed_manager.dart';
+import '../manager/feeds_manager.dart';
 import '../model/list_wheel_state.dart';
+import '../model/reading.dart';
 import '_build_context_extension.dart';
 import '_constants.dart';
 import 'book_chapter_dialog_footer.dart';
 import 'book_chapter_dialog_wheels.dart';
 
 class BookChapterDialog extends StatelessWidget {
-  final FeedManager feedManager;
+  final Reading reading;
 
-  BookChapterDialog(this.feedManager) {
-    sl<BookListWheelState>().index = feedManager.bookIndex;
-    sl<ChapterListWheelState>().index = feedManager.feed.chapter - 1;
+  BookChapterDialog(this.reading) {
+    sl<BookListWheelState>().index = sl<FeedsManager>().readingPlan.books.indexOf(reading.book);
+    sl<ChapterListWheelState>().index = reading.chapter - 1;
   }
 
   @override
@@ -38,14 +39,14 @@ class BookChapterDialog extends StatelessWidget {
                 Visibility(
                   visible: isVisible,
                   child: withBackground(
-                    Padding(
+                    const Padding(
                       padding: Constants.defaultPadding,
-                      child: Text(feedManager.readingList.name, style: const TextStyle(fontWeight: .bold)),
+                      child: Text('Go to the day with', style: TextStyle(fontWeight: .bold)),
                     ),
                   ),
                 ),
-                Expanded(child: BookChapterDialogWheels(feedManager.readingList)),
-                withBackground(BookChapterDialogFooter(feedManager)),
+                Expanded(child: BookChapterDialogWheels(sl<FeedsManager>().readingPlan.books)),
+                withBackground(BookChapterDialogFooter()),
               ],
             ),
           ),

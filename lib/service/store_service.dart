@@ -39,6 +39,8 @@ class StoreService {
     }
   }
 
+  Future<void> remove(String key) => _sharedPreferences.remove(key);
+
   Future<void> set<T>(String key, T value) {
     switch (value) {
       case bool _:

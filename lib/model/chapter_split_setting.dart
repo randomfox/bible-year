@@ -14,5 +14,5 @@ class ChapterSplitSetting extends Setting<bool> {
   String get title => 'Split Chapters';
 
   @override
-  String get subtitle => 'Split long chapters, such as Psalm 119, into shorter sections.';
+  String get subtitle => 'Split some long chapters across two days, to bring the days closer to the same length.';
 }

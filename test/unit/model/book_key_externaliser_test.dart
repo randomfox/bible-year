@@ -1,16 +1,12 @@
-import 'package:bible_feed/model/book_key_externaliser.dart';
-import 'package:bible_feed/model/reading_lists.dart';
+import 'package:bible_year/model/book_key_externaliser.dart';
+import 'package:bible_year/model/reading_plan.dart';
 import 'package:flutter_test/flutter_test.dart';
-
-class ProdReadingListsModule extends ReadingListsModule {}
 
 void main() {
   void runTest(BookKeyExternaliser testee, Map<String, String> expectedMappings) {
     final defaultMappings = <String, String>{};
-    for (final readingList in ProdReadingListsModule().readingLists) {
-      for (final book in readingList) {
-        defaultMappings[book.key] = book.key;
-      }
+    for (final book in bibleBooks) {
+      defaultMappings[book.key] = book.key;
     }
 
     final mergedMappings = Map<String, String>.from(defaultMappings);

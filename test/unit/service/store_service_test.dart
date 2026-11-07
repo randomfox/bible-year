@@ -1,4 +1,4 @@
-import 'package:bible_feed/service/store_service.dart';
+import 'package:bible_year/service/store_service.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 

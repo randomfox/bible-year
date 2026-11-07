@@ -1,6 +1,28 @@
-# Bible Feed changelog
+# Bible Year changelog
 
-All notable changes to this project are documented here.
+All notable changes to this project are documented here. Versions before 1.0.0 are of Bible Feed, from which this project is forked.
+
+
+## [1.1.0]
+
+### Added
+- split chapters setting, which switches to a plan with days closer in length and keeps your place
+
+### Changed
+- the plan keeps whole chapters unless the setting is on
+
+
+## [1.0.0]
+
+### Changed
+- forked from Bible Feed 1.13.0
+- replaced the ten Professor Grant Horner reading lists with a 365-day plan of roughly equal word counts
+- catch up counts the real readings of the days you are behind
+- share sends the current day and what has been read
+- the book and chapter wheels now go to the day containing the chapter
+
+### Removed
+- split chapters setting, as the plan itself splits a long chapter where that evens out the days
 
 
 ## [1.13.0] - 2026-09-29

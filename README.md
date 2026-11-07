@@ -1,30 +1,52 @@
-# Bible Feed
+# Bible Year
 
-[![Build Status](https://github.com/RisenCodeLab/bible-feed/actions/workflows/ci.yml/badge.svg?branch=dev)](https://github.com/RisenCodeLab/bible-feed/actions/workflows/ci.yml)
+An Android and iOS app for reading the whole Bible in a year, with roughly the same number of words each day. The number of chapters varies from day to day, from part of a long chapter to a run of short psalms.
 
-This repository contains the open-source code for the Bible Feed app for Android and iOS.
+Tap a reading to mark it read, optionally opening it in your Bible reader. When a day's readings are all read, the next day starts at midnight, or straight away if you choose. A missed day never skips ahead: the plan waits for you, and it starts over after day 365. Turn on Catch Up in the settings to be told how far behind the calendar you are, and use the share button to copy your progress to another device with a QR code.
 
-Bible Feed is a reading tracker for the [professor Grant Horner reading system](https://sohmer.net/media/professor_grant_horners_bible_reading_system.pdf).
-To learn more about this app, [see here](https://raw.githubusercontent.com/RisenCodeLab/bible-feed/refs/heads/dev/android/fastlane/metadata/android/en-GB/full_description.txt).
+## The plan
 
-## Download
+The Bible is read in canonical order, from Genesis to Revelation, in 365 days of about 2,160 words. Word counts are from the King James Version, and other translations are proportionally similar.
 
-| Android APK | Android | iOS |
-|:-:|:-:|:-:|
-| Get the latest APK from [GitHub Releases](https://github.com/RisenCodeLab/bible-feed/releases/latest). | [<img src="asset/google-play-badge.png" height="50">](https://play.google.com/store/apps/details?id=com.risencode.bible_feed) | [<img src="asset/appstore-badge.png" height="50">](https://apps.apple.com/gb/app/bible-feed/id6749379835)
+By default, days hold whole chapters. Turn on Split Chapters in the settings to bring the days closer to the same length, by letting some long chapters span two days. Changing it keeps your place: you go to the day with your next unread chapter, with earlier readings of that day still marked read.
 
-## Screenshots
+| Measure | Whole chapters | Split chapters |
+|:--|--:|--:|
+| Words per day, mean | 2,164 | 2,164 |
+| Words per day, 5th to 95th percentile | 1,787 to 2,543 | 1,804 to 2,511 |
+| Words per day, lowest and highest | 1,482 to 2,888 | 1,615 to 2,708 |
+| Days within 10% of the mean | 242 of 365 | 250 of 365 |
+| Days within 20% of the mean | 343 of 365 | 349 of 365 |
+| Days within 30% of the mean | 363 of 365 | 365 of 365 |
+| Readings per day, lowest and highest | 1 to 17 | 1 to 15 |
+| Chapters spanning two days | 0 | 20 |
 
-<p float="left">
-  <img src="/android/fastlane/metadata/android/en-GB/images/phoneScreenshots/google-pixel-3_0-home_framed.png" width="150" />
-  <img src="/android/fastlane/metadata/android/en-GB/images/phoneScreenshots/google-pixel-3_1-bookChapterDialog_framed.png" width="150" />
-  <img src="/android/fastlane/metadata/android/en-GB/images/phoneScreenshots/google-pixel-3_2-settings_framed.png" width="150" />
-  <img src="/android/fastlane/metadata/android/en-GB/images/phoneScreenshots/google-pixel-3_3-catchup_framed.png" width="150" />
-  <img src="/android/fastlane/metadata/android/en-GB/images/phoneScreenshots/google-pixel-3_4-allDone_framed.png" width="150" />
-  <img src="/android/fastlane/metadata/android/en-GB/images/phoneScreenshots/google-pixel-3_5-share_framed.png" width="150" />
-  <img src="/android/fastlane/metadata/android/en-GB/images/phoneScreenshots/google-pixel-3_6-home_framed.png" width="150" />
-</p>
+A chapter can only span two days at one of the verses in `tool/chapter_splits.dart`. The generator picks the division with the smallest sum of squared differences from the mean, so a chapter only spans two days if that brings the days closer together.
 
-## Credits
+To regenerate both plans in `lib/model/reading_plan_data.dart`, using a JSON Bible such as [en_kjv.json](https://github.com/thiagobodruk/bible):
 
-This app is inspired by the open-source [Unquenched Bible app](https://github.com/unquenchedservant/Unquenched-Bible).
+```bash
+dart run tool/generate_reading_plan.dart en_kjv.json
+```
+
+## Build
+
+This needs Flutter 3.47 or newer, and the Android SDK.
+
+```bash
+flutter pub get
+```
+
+```bash
+dart run build_runner build --delete-conflicting-outputs
+```
+
+```bash
+flutter build apk --release
+```
+
+Without a release key, the APK is signed with your machine's debug key. That is fine for installing on your own devices. To use a release key, set the `signing` Gradle property as in `android/app/build.gradle`.
+
+## Licence and credits
+
+This is a modified version of [Bible Feed](https://github.com/RisenCodeLab/bible-feed) 1.13.0, a tracker for the Professor Grant Horner reading system, which is licensed under the GNU GPL v3. This version is too, see [LICENSE](LICENSE). See [CHANGELOG.md](CHANGELOG.md) for what changed. The verses at which chapters can split are also from Bible Feed.

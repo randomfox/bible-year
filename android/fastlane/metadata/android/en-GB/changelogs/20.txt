@@ -1,2 +1,0 @@
-Changed
-- Feature: share reading state

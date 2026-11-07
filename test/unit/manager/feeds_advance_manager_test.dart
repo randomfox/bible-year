@@ -1,10 +1,8 @@
-import 'package:bible_feed/manager/feed_advance_manager.dart';
-import 'package:bible_feed/manager/feed_manager.dart';
-import 'package:bible_feed/manager/feeds_advance_manager.dart';
-import 'package:bible_feed/manager/feeds_manager.dart';
-import 'package:bible_feed/model/feed.dart';
-import 'package:bible_feed/model/feeds_advance_state.dart';
-import 'package:bible_feed/service/date_time_service.dart';
+import 'package:bible_year/manager/feeds_advance_manager.dart';
+import 'package:bible_year/manager/feeds_manager.dart';
+import 'package:bible_year/model/feed.dart';
+import 'package:bible_year/model/feeds_advance_state.dart';
+import 'package:bible_year/service/date_time_service.dart';
 import 'package:dartx/dartx.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mockito/annotations.dart';
@@ -14,45 +12,28 @@ import 'package:parameterized_test/parameterized_test.dart';
 import '../test_data.dart';
 import 'feeds_advance_manager_test.mocks.dart';
 
-@GenerateNiceMocks([
-  MockSpec<DateTimeService>(),
-  MockSpec<FeedManager>(),
-  MockSpec<FeedAdvanceManager>(),
-  MockSpec<FeedsManager>(),
-])
+@GenerateNiceMocks([MockSpec<DateTimeService>(), MockSpec<FeedsManager>()])
 void main() async {
-  late List<MockFeedManager> mockFeedList;
   late MockDateTimeService mockDateTimeService;
-  late MockFeedAdvanceManager mockFeedAdvanceManager;
   late MockFeedsManager mockFeedsManager;
   late FeedsAdvanceManager testee;
 
   setUp(() {
-    mockFeedList = [MockFeedManager(), MockFeedManager()];
     mockDateTimeService = MockDateTimeService();
-    mockFeedAdvanceManager = MockFeedAdvanceManager();
     mockFeedsManager = MockFeedsManager();
-    when(mockFeedsManager.feedManagers).thenReturn(mockFeedList);
-    testee = FeedsAdvanceManager(mockDateTimeService, mockFeedAdvanceManager, mockFeedsManager);
+    testee = FeedsAdvanceManager(mockDateTimeService, mockFeedsManager);
   });
 
-  verifyAllAdvanced() {
-    for (var f in mockFeedList) {
-      verify(mockFeedAdvanceManager.advance(f)).called(1);
-    }
-  }
+  verifyAdvanced() => verify(mockFeedsManager.advanceDay()).called(1);
 
-  verifyNoneAdvanced() {
-    for (var f in mockFeedList) {
-      verifyNever(mockFeedAdvanceManager.advance(f));
-    }
-  }
+  verifyNotAdvanced() => verifyNever(mockFeedsManager.advanceDay());
 
-  test('advance should advance all feeds', () async {
-    final now = DateTime.now();
-    when(mockDateTimeService.now).thenReturn(now);
-    expect(testee.advance(), FeedsAdvanceState.listsAdvanced);
-    verifyAllAdvanced();
+  test('advance should advance the day and notify', () async {
+    var notified = false;
+    testee.addListener(() => notified = true);
+    expect(testee.advance(), FeedsAdvanceState.dayAdvanced);
+    verifyAdvanced();
+    expect(notified, true);
   });
 
   final midMonth = DateTime(2025, 7, 15, 12);
@@ -62,21 +43,21 @@ void main() async {
   parameterizedTest(
     'maybeAdvance',
     [
-      [midMonth, false, const Duration(days: 1), FeedsAdvanceState.notAllRead, verifyNoneAdvanced],
-      [midMonth, true, const Duration(days: 0), FeedsAdvanceState.allReadAwaitingTomorrow, verifyNoneAdvanced],
-      [midMonth, true, const Duration(days: 1), FeedsAdvanceState.listsAdvanced, verifyAllAdvanced],
-      [midMonth, true, const Duration(days: 7), FeedsAdvanceState.listsAdvanced, verifyAllAdvanced],
-      [newMonth, false, const Duration(days: 1), FeedsAdvanceState.notAllRead, verifyNoneAdvanced],
-      [newMonth, true, const Duration(days: 0), FeedsAdvanceState.allReadAwaitingTomorrow, verifyNoneAdvanced],
-      [newMonth, true, const Duration(days: 1), FeedsAdvanceState.listsAdvanced, verifyAllAdvanced],
-      [newMonth, true, const Duration(days: 7), FeedsAdvanceState.listsAdvanced, verifyAllAdvanced],
-      [newYear, false, const Duration(days: 1), FeedsAdvanceState.notAllRead, verifyNoneAdvanced],
-      [newYear, true, const Duration(days: 0), FeedsAdvanceState.allReadAwaitingTomorrow, verifyNoneAdvanced],
-      [newYear, true, const Duration(days: 1), FeedsAdvanceState.listsAdvanced, verifyAllAdvanced],
-      [newYear, true, const Duration(days: 7), FeedsAdvanceState.listsAdvanced, verifyAllAdvanced],
+      [midMonth, false, const Duration(days: 1), FeedsAdvanceState.notAllRead, verifyNotAdvanced],
+      [midMonth, true, const Duration(days: 0), FeedsAdvanceState.allReadAwaitingTomorrow, verifyNotAdvanced],
+      [midMonth, true, const Duration(days: 1), FeedsAdvanceState.dayAdvanced, verifyAdvanced],
+      [midMonth, true, const Duration(days: 7), FeedsAdvanceState.dayAdvanced, verifyAdvanced],
+      [newMonth, false, const Duration(days: 1), FeedsAdvanceState.notAllRead, verifyNotAdvanced],
+      [newMonth, true, const Duration(days: 0), FeedsAdvanceState.allReadAwaitingTomorrow, verifyNotAdvanced],
+      [newMonth, true, const Duration(days: 1), FeedsAdvanceState.dayAdvanced, verifyAdvanced],
+      [newMonth, true, const Duration(days: 7), FeedsAdvanceState.dayAdvanced, verifyAdvanced],
+      [newYear, false, const Duration(days: 1), FeedsAdvanceState.notAllRead, verifyNotAdvanced],
+      [newYear, true, const Duration(days: 0), FeedsAdvanceState.allReadAwaitingTomorrow, verifyNotAdvanced],
+      [newYear, true, const Duration(days: 1), FeedsAdvanceState.dayAdvanced, verifyAdvanced],
+      [newYear, true, const Duration(days: 7), FeedsAdvanceState.dayAdvanced, verifyAdvanced],
     ],
     customDescriptionBuilder: (_, _, values) {
-      return 'when areChaptersRead=${values[0]} and lastDateModified=(Now - ${values[1]}), expect ${values[2]}';
+      return 'when areChaptersRead=${values[1]} and lastDateModified=(Now - ${values[2]}), expect ${values[3]}';
     },
     (
       DateTime date,
@@ -87,7 +68,9 @@ void main() async {
     ) async {
       when(mockDateTimeService.now).thenReturn(date);
       when(mockFeedsManager.areChaptersRead).thenReturn(areChaptersRead);
-      when(mockFeedsManager.lastModifiedFeed).thenReturn(Feed(bookKey: b0.key, isRead: true, dateModified: date - sinceLastModified));
+      when(
+        mockFeedsManager.lastModifiedFeed,
+      ).thenReturn(Feed(bookKey: b0.key, isRead: true, dateModified: date - sinceLastModified));
       expect(testee.maybeAdvance(), expectedAdvanceState);
       verify();
     },

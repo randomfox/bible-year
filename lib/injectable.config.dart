@@ -9,64 +9,59 @@
 // coverage:ignore-file
 
 // ignore_for_file: no_leading_underscores_for_library_prefixes
-import 'package:bible_feed/manager/all_done_popup_manager.dart' as _i471;
-import 'package:bible_feed/manager/app_install_manager.dart' as _i610;
-import 'package:bible_feed/manager/app_lifecycle_manager.dart' as _i540;
-import 'package:bible_feed/manager/auto_advance_manager.dart' as _i111;
-import 'package:bible_feed/manager/bible_reader_launch_manager.dart' as _i186;
-import 'package:bible_feed/manager/bible_reader_link_manager.dart' as _i567;
-import 'package:bible_feed/manager/bible_readers_certified_manager.dart'
-    as _i837;
-import 'package:bible_feed/manager/catchup_manager.dart' as _i1045;
-import 'package:bible_feed/manager/catchup_popup_manager.dart' as _i92;
-import 'package:bible_feed/manager/chapter_split_manager.dart' as _i10;
-import 'package:bible_feed/manager/debounce_manager.dart' as _i527;
-import 'package:bible_feed/manager/deeplink_in_manager.dart' as _i468;
-import 'package:bible_feed/manager/deeplink_out_manager.dart' as _i768;
-import 'package:bible_feed/manager/feed_advance_manager.dart' as _i716;
-import 'package:bible_feed/manager/feed_store_manager.dart' as _i571;
-import 'package:bible_feed/manager/feed_tap_manager.dart' as _i583;
-import 'package:bible_feed/manager/feeds_advance_manager.dart' as _i477;
-import 'package:bible_feed/manager/feeds_manager.dart' as _i127;
-import 'package:bible_feed/manager/haptic_manager.dart' as _i950;
-import 'package:bible_feed/manager/json_encoding_manager.dart' as _i508;
-import 'package:bible_feed/manager/midnight_manager.dart' as _i438;
-import 'package:bible_feed/manager/settings_store_manager.dart' as _i744;
-import 'package:bible_feed/manager/share_in_manager.dart' as _i864;
-import 'package:bible_feed/manager/share_out_manager.dart' as _i175;
-import 'package:bible_feed/manager/stub/stub_midnight_manager.dart' as _i192;
-import 'package:bible_feed/model/bible_reader.dart' as _i270;
-import 'package:bible_feed/model/bible_readers.dart' as _i1070;
-import 'package:bible_feed/model/catchup_setting.dart' as _i451;
-import 'package:bible_feed/model/chapter_split_setting.dart' as _i252;
-import 'package:bible_feed/model/chapter_splitter.dart' as _i19;
-import 'package:bible_feed/model/chapter_splitters.dart' as _i1006;
-import 'package:bible_feed/model/haptic_setting.dart' as _i914;
-import 'package:bible_feed/model/list_wheel_state.dart' as _i1033;
-import 'package:bible_feed/model/reading_list.dart' as _i279;
-import 'package:bible_feed/model/reading_lists.dart' as _i823;
-import 'package:bible_feed/service/app_service.dart' as _i977;
-import 'package:bible_feed/service/date_time_service.dart' as _i99;
-import 'package:bible_feed/service/deeplink_service.dart' as _i326;
-import 'package:bible_feed/service/haptic_service.dart' as _i22;
-import 'package:bible_feed/service/platform_event_service.dart' as _i516;
-import 'package:bible_feed/service/platform_service.dart' as _i578;
-import 'package:bible_feed/service/store_service.dart' as _i215;
-import 'package:bible_feed/service/stub/stub_app_service.dart' as _i612;
-import 'package:bible_feed/service/stub/stub_date_time_service.dart' as _i543;
-import 'package:bible_feed/service/stub/stub_haptic_service.dart' as _i602;
-import 'package:bible_feed/service/stub/stub_platform_event_service.dart'
-    as _i115;
-import 'package:bible_feed/service/stub/stub_platform_service.dart' as _i792;
-import 'package:bible_feed/service/stub/stub_store_service.dart' as _i94;
-import 'package:bible_feed/service/toast_service.dart' as _i942;
-import 'package:bible_feed/service/url_launch_service.dart' as _i626;
+import 'package:bible_year/manager/all_done_popup_manager.dart' as _i448;
+import 'package:bible_year/manager/app_install_manager.dart' as _i50;
+import 'package:bible_year/manager/app_lifecycle_manager.dart' as _i598;
+import 'package:bible_year/manager/auto_advance_manager.dart' as _i725;
+import 'package:bible_year/manager/bible_reader_launch_manager.dart' as _i60;
+import 'package:bible_year/manager/bible_reader_link_manager.dart' as _i84;
+import 'package:bible_year/manager/bible_readers_certified_manager.dart'
+    as _i946;
+import 'package:bible_year/manager/catchup_manager.dart' as _i1062;
+import 'package:bible_year/manager/catchup_popup_manager.dart' as _i963;
+import 'package:bible_year/manager/debounce_manager.dart' as _i932;
+import 'package:bible_year/manager/deeplink_in_manager.dart' as _i351;
+import 'package:bible_year/manager/deeplink_out_manager.dart' as _i1057;
+import 'package:bible_year/manager/feed_store_manager.dart' as _i159;
+import 'package:bible_year/manager/feed_tap_manager.dart' as _i859;
+import 'package:bible_year/manager/feeds_advance_manager.dart' as _i138;
+import 'package:bible_year/manager/feeds_manager.dart' as _i722;
+import 'package:bible_year/manager/haptic_manager.dart' as _i214;
+import 'package:bible_year/manager/json_encoding_manager.dart' as _i90;
+import 'package:bible_year/manager/midnight_manager.dart' as _i971;
+import 'package:bible_year/manager/settings_store_manager.dart' as _i1041;
+import 'package:bible_year/manager/share_in_manager.dart' as _i400;
+import 'package:bible_year/manager/share_out_manager.dart' as _i741;
+import 'package:bible_year/manager/stub/stub_midnight_manager.dart' as _i927;
+import 'package:bible_year/model/bible_reader.dart' as _i1003;
+import 'package:bible_year/model/bible_readers.dart' as _i163;
+import 'package:bible_year/model/catchup_setting.dart' as _i519;
+import 'package:bible_year/model/chapter_split_setting.dart' as _i552;
+import 'package:bible_year/model/haptic_setting.dart' as _i633;
+import 'package:bible_year/model/list_wheel_state.dart' as _i219;
+import 'package:bible_year/model/reading_plan.dart' as _i928;
+import 'package:bible_year/service/app_service.dart' as _i983;
+import 'package:bible_year/service/date_time_service.dart' as _i93;
+import 'package:bible_year/service/deeplink_service.dart' as _i343;
+import 'package:bible_year/service/haptic_service.dart' as _i209;
+import 'package:bible_year/service/platform_event_service.dart' as _i357;
+import 'package:bible_year/service/platform_service.dart' as _i687;
+import 'package:bible_year/service/store_service.dart' as _i276;
+import 'package:bible_year/service/stub/stub_app_service.dart' as _i760;
+import 'package:bible_year/service/stub/stub_date_time_service.dart' as _i636;
+import 'package:bible_year/service/stub/stub_haptic_service.dart' as _i361;
+import 'package:bible_year/service/stub/stub_platform_event_service.dart'
+    as _i981;
+import 'package:bible_year/service/stub/stub_platform_service.dart' as _i991;
+import 'package:bible_year/service/stub/stub_store_service.dart' as _i647;
+import 'package:bible_year/service/toast_service.dart' as _i708;
+import 'package:bible_year/service/url_launch_service.dart' as _i342;
 import 'package:get_it/get_it.dart' as _i174;
 import 'package:injectable/injectable.dart' as _i526;
 
-const String _integration_test = 'integration_test';
 const String _golden = 'golden';
 const String _prod = 'prod';
+const String _integration_test = 'integration_test';
 
 extension GetItInjectableX on _i174.GetIt {
   // initializes the registration of main-scope dependencies inside of GetIt
@@ -76,257 +71,235 @@ extension GetItInjectableX on _i174.GetIt {
   }) async {
     final gh = _i526.GetItHelper(this, environment, environmentFilter);
     final bibleReadersModule = _$BibleReadersModule();
-    final chapterSplittersModule = _$ChapterSplittersModule();
-    final readingListsModule = _$ReadingListsModule();
-    gh.factory<_i527.DebounceManager>(() => _i527.DebounceManager());
-    gh.lazySingleton<_i540.AppLifecycleManager>(
-      () => _i540.AppLifecycleManager(),
+    final readingPlansModule = _$ReadingPlansModule();
+    gh.factory<_i932.DebounceManager>(() => _i932.DebounceManager());
+    gh.lazySingleton<_i598.AppLifecycleManager>(
+      () => _i598.AppLifecycleManager(),
     );
-    gh.lazySingleton<_i508.JsonEncodingManager>(
-      () => _i508.JsonEncodingManager(),
+    gh.lazySingleton<_i90.JsonEncodingManager>(
+      () => _i90.JsonEncodingManager(),
     );
-    gh.lazySingleton<List<_i270.BibleReader>>(
+    gh.lazySingleton<List<_i1003.BibleReader>>(
       () => bibleReadersModule.bibleReader,
     );
-    gh.lazySingleton<_i451.CatchupSetting>(() => _i451.CatchupSetting());
-    gh.lazySingleton<_i252.ChapterSplitSetting>(
-      () => _i252.ChapterSplitSetting(),
+    gh.lazySingleton<_i519.CatchupSetting>(() => _i519.CatchupSetting());
+    gh.lazySingleton<_i552.ChapterSplitSetting>(
+      () => _i552.ChapterSplitSetting(),
     );
-    gh.lazySingleton<List<_i19.ChapterSplitter>>(
-      () => chapterSplittersModule.chapterSplitters,
+    gh.lazySingleton<_i633.HapticSetting>(() => _i633.HapticSetting());
+    gh.lazySingleton<_i219.BookListWheelState>(
+      () => _i219.BookListWheelState(),
     );
-    gh.lazySingleton<_i914.HapticSetting>(() => _i914.HapticSetting());
-    gh.lazySingleton<_i1033.BookListWheelState>(
-      () => _i1033.BookListWheelState(),
+    gh.lazySingleton<_i219.ChapterListWheelState>(
+      () => _i219.ChapterListWheelState(),
     );
-    gh.lazySingleton<_i1033.ChapterListWheelState>(
-      () => _i1033.ChapterListWheelState(),
-    );
-    gh.lazySingleton<List<_i279.ReadingList>>(
-      () => readingListsModule.readingLists,
-    );
-    gh.lazySingleton<_i942.ToastService>(() => _i942.ToastService());
-    gh.lazySingleton<_i626.UrlLaunchService>(() => _i626.UrlLaunchService());
-    await gh.lazySingletonAsync<_i215.StoreService>(
-      () => _i94.StubStoreService.create(),
-      registerFor: {_integration_test},
-      preResolve: true,
-    );
-    gh.lazySingleton<_i823.ReadingLists>(
-      () => _i823.ReadingLists(gh<List<_i279.ReadingList>>()),
-    );
-    gh.lazySingleton<_i1006.ChapterSplitters>(
-      () => _i1006.ChapterSplitters(gh<List<_i19.ChapterSplitter>>()),
-    );
-    await gh.lazySingletonAsync<_i215.StoreService>(
-      () => _i215.StoreService.create(),
+    gh.lazySingleton<_i928.ReadingPlans>(() => readingPlansModule.readingPlans);
+    gh.lazySingleton<_i708.ToastService>(() => _i708.ToastService());
+    gh.lazySingleton<_i342.UrlLaunchService>(() => _i342.UrlLaunchService());
+    await gh.lazySingletonAsync<_i276.StoreService>(
+      () => _i276.StoreService.create(),
       registerFor: {_golden, _prod},
       preResolve: true,
     );
-    gh.lazySingleton<_i1070.BibleReaders>(
-      () => _i1070.BibleReaders(gh<List<_i270.BibleReader>>()),
+    await gh.lazySingletonAsync<_i276.StoreService>(
+      () => _i647.StubStoreService.create(),
+      registerFor: {_integration_test},
+      preResolve: true,
     );
-    gh.lazySingleton<_i571.FeedStoreManager>(
-      () => _i571.FeedStoreManager(gh<_i215.StoreService>()),
-    );
-    gh.lazySingleton<_i438.MidnightManager>(
-      () => _i192.StubMidnightManager(),
-      registerFor: {_golden, _integration_test},
-    );
-    gh.lazySingleton<_i10.ChapterSplitManager>(
-      () => _i10.ChapterSplitManager(
-        gh<_i1006.ChapterSplitters>(),
-        gh<_i252.ChapterSplitSetting>(),
-      ),
-    );
-    gh.lazySingleton<_i99.DateTimeService>(
-      () => _i543.StubDateTimeService(),
-      registerFor: {_golden, _integration_test},
-    );
-    gh.lazySingleton<_i578.PlatformService>(
-      () => _i792.StubPlatformService(),
+    await gh.lazySingletonAsync<_i983.AppService>(
+      () => _i760.StubAppService.create(),
       registerFor: {_golden},
+      preResolve: true,
     );
-    await gh.lazySingletonAsync<_i22.HapticService>(
-      () => _i22.ProductionHapticService.create(),
+    await gh.lazySingletonAsync<_i983.AppService>(
+      () => _i983.ProductionAppService.create(),
       registerFor: {_integration_test, _prod},
       preResolve: true,
     );
-    gh.lazySingleton<_i326.DeepLinkService>(
-      () => _i326.DeepLinkService(gh<_i942.ToastService>()),
+    gh.lazySingleton<_i93.DateTimeService>(
+      () => _i636.StubDateTimeService(),
+      registerFor: {_golden, _integration_test},
     );
-    gh.lazySingleton<_i127.FeedsManager>(
-      () => _i127.FeedsManager(
-        gh<_i571.FeedStoreManager>(),
-        gh<_i823.ReadingLists>(),
-      ),
+    await gh.lazySingletonAsync<_i209.HapticService>(
+      () => _i209.ProductionHapticService.create(),
+      registerFor: {_integration_test, _prod},
+      preResolve: true,
     );
-    gh.lazySingleton<_i99.DateTimeService>(
-      () => _i99.NowDateTimeService(),
+    gh.lazySingleton<_i687.PlatformService>(
+      () => _i991.StubPlatformService(),
+      registerFor: {_golden},
+    );
+    gh.lazySingleton<_i343.DeepLinkService>(
+      () => _i343.DeepLinkService(gh<_i708.ToastService>()),
+    );
+    gh.lazySingleton<_i159.FeedStoreManager>(
+      () => _i159.FeedStoreManager(gh<_i276.StoreService>()),
+    );
+    gh.lazySingleton<_i93.DateTimeService>(
+      () => _i93.NowDateTimeService(),
       registerFor: {_prod},
     );
-    gh.lazySingleton<_i22.HapticService>(
-      () => _i602.StubHapticService(),
+    gh.lazySingleton<_i971.MidnightManager>(
+      () => _i927.StubMidnightManager(),
+      registerFor: {_golden, _integration_test},
+    );
+    gh.lazySingleton<_i163.BibleReaders>(
+      () => _i163.BibleReaders(gh<List<_i1003.BibleReader>>()),
+    );
+    gh.singleton<_i1041.SettingsStoreManager>(
+      () => _i1041.SettingsStoreManager(
+        gh<_i276.StoreService>(),
+        gh<_i519.CatchupSetting>(),
+        gh<_i552.ChapterSplitSetting>(),
+        gh<_i633.HapticSetting>(),
+      ),
+    );
+    gh.lazySingleton<_i209.HapticService>(
+      () => _i361.StubHapticService(),
       registerFor: {_golden},
     );
-    gh.lazySingleton<_i516.PlatformEventService>(
-      () => _i115.StubPlatformEventService(),
-      registerFor: {_golden},
-    );
-    await gh.lazySingletonAsync<_i977.AppService>(
-      () => _i977.ProductionAppService.create(),
+    gh.lazySingleton<_i687.PlatformService>(
+      () => _i687.ProductionPlatformService(),
       registerFor: {_integration_test, _prod},
-      preResolve: true,
     );
-    await gh.lazySingletonAsync<_i977.AppService>(
-      () => _i612.StubAppService.create(),
+    gh.lazySingleton<_i357.PlatformEventService>(
+      () => _i981.StubPlatformEventService(),
       registerFor: {_golden},
-      preResolve: true,
     );
-    gh.lazySingleton<_i578.PlatformService>(
-      () => _i578.ProductionPlatformService(),
-      registerFor: {_integration_test, _prod},
-    );
-    gh.singleton<_i744.SettingsStoreManager>(
-      () => _i744.SettingsStoreManager(
-        gh<_i215.StoreService>(),
-        gh<_i451.CatchupSetting>(),
-        gh<_i252.ChapterSplitSetting>(),
-        gh<_i914.HapticSetting>(),
+    gh.lazySingleton<_i946.BibleReadersCertifiedManager>(
+      () => _i946.BibleReadersCertifiedManager(
+        gh<_i687.PlatformService>(),
+        gh<_i163.BibleReaders>(),
       ),
     );
-    gh.lazySingleton<_i186.BibleReaderLaunchManager>(
-      () => _i186.BibleReaderLaunchManager(
-        gh<_i527.DebounceManager>(),
-        gh<_i578.PlatformService>(),
-        gh<_i626.UrlLaunchService>(),
+    gh.lazySingleton<_i722.FeedsManager>(
+      () => _i722.FeedsManager(
+        gh<_i552.ChapterSplitSetting>(),
+        gh<_i159.FeedStoreManager>(),
+        gh<_i928.ReadingPlans>(),
       ),
     );
-    gh.lazySingleton<_i837.BibleReadersCertifiedManager>(
-      () => _i837.BibleReadersCertifiedManager(
-        gh<_i578.PlatformService>(),
-        gh<_i1070.BibleReaders>(),
+    gh.lazySingleton<_i60.BibleReaderLaunchManager>(
+      () => _i60.BibleReaderLaunchManager(
+        gh<_i932.DebounceManager>(),
+        gh<_i687.PlatformService>(),
+        gh<_i342.UrlLaunchService>(),
       ),
     );
-    gh.lazySingleton<_i716.FeedAdvanceManager>(
-      () => _i716.FeedAdvanceManager(gh<_i10.ChapterSplitManager>()),
-    );
-    gh.lazySingleton<_i477.FeedsAdvanceManager>(
-      () => _i477.FeedsAdvanceManager(
-        gh<_i99.DateTimeService>(),
-        gh<_i716.FeedAdvanceManager>(),
-        gh<_i127.FeedsManager>(),
-      ),
-    );
-    gh.singleton<_i438.MidnightManager>(
-      () => _i438.ProdMidnightManager(
-        gh<_i540.AppLifecycleManager>(),
-        gh<_i99.DateTimeService>(),
+    gh.singleton<_i971.MidnightManager>(
+      () => _i971.ProdMidnightManager(
+        gh<_i598.AppLifecycleManager>(),
+        gh<_i93.DateTimeService>(),
       ),
       registerFor: {_prod},
     );
-    gh.lazySingleton<_i516.PlatformEventService>(
-      () => _i516.ProductionPlatformEventService(gh<_i578.PlatformService>()),
+    gh.lazySingleton<_i84.BibleReaderLinkManager>(
+      () => _i84.BibleReaderLinkManager(
+        gh<_i276.StoreService>(),
+        gh<_i946.BibleReadersCertifiedManager>(),
+      ),
+    );
+    gh.lazySingleton<_i357.PlatformEventService>(
+      () => _i357.ProductionPlatformEventService(gh<_i687.PlatformService>()),
       registerFor: {_integration_test, _prod},
     );
-    gh.lazySingleton<_i567.BibleReaderLinkManager>(
-      () => _i567.BibleReaderLinkManager(
-        gh<_i215.StoreService>(),
-        gh<_i837.BibleReadersCertifiedManager>(),
+    gh.lazySingleton<_i50.AppInstallManager>(
+      () => _i50.AppInstallManager(
+        gh<_i60.BibleReaderLaunchManager>(),
+        gh<_i84.BibleReaderLinkManager>(),
+        gh<_i357.PlatformEventService>(),
       ),
     );
-    gh.lazySingleton<_i111.AutoAdvanceManager>(
-      () => _i111.AutoAdvanceManager(
-        gh<_i540.AppLifecycleManager>(),
-        gh<_i477.FeedsAdvanceManager>(),
-        gh<_i438.MidnightManager>(),
+    gh.lazySingleton<_i138.FeedsAdvanceManager>(
+      () => _i138.FeedsAdvanceManager(
+        gh<_i93.DateTimeService>(),
+        gh<_i722.FeedsManager>(),
       ),
     );
-    gh.lazySingleton<_i610.AppInstallManager>(
-      () => _i610.AppInstallManager(
-        gh<_i186.BibleReaderLaunchManager>(),
-        gh<_i567.BibleReaderLinkManager>(),
-        gh<_i516.PlatformEventService>(),
+    gh.lazySingleton<_i859.FeedTapManager>(
+      () => _i859.FeedTapManager(
+        gh<_i60.BibleReaderLaunchManager>(),
+        gh<_i84.BibleReaderLinkManager>(),
       ),
     );
-    gh.lazySingleton<_i1045.CatchupManager>(
-      () => _i1045.CatchupManager(
-        gh<_i540.AppLifecycleManager>(),
-        gh<_i451.CatchupSetting>(),
-        gh<_i99.DateTimeService>(),
-        gh<_i127.FeedsManager>(),
-        gh<_i477.FeedsAdvanceManager>(),
-        gh<_i438.MidnightManager>(),
-        gh<_i215.StoreService>(),
+    gh.singleton<_i214.HapticManager>(
+      () => _i214.HapticManager(
+        gh<_i932.DebounceManager>(),
+        gh<_i209.HapticService>(),
+        gh<_i633.HapticSetting>(),
+        gh<_i84.BibleReaderLinkManager>(),
+        gh<_i219.BookListWheelState>(),
+        gh<_i519.CatchupSetting>(),
+        gh<_i219.ChapterListWheelState>(),
+        gh<_i552.ChapterSplitSetting>(),
+        gh<_i859.FeedTapManager>(),
       ),
     );
-    gh.lazySingleton<_i471.AllDonePopupManager>(
-      () => _i471.AllDonePopupManager(
-        gh<_i215.StoreService>(),
-        gh<_i1045.CatchupManager>(),
-        gh<_i127.FeedsManager>(),
+    gh.lazySingleton<_i1062.CatchupManager>(
+      () => _i1062.CatchupManager(
+        gh<_i598.AppLifecycleManager>(),
+        gh<_i519.CatchupSetting>(),
+        gh<_i93.DateTimeService>(),
+        gh<_i722.FeedsManager>(),
+        gh<_i138.FeedsAdvanceManager>(),
+        gh<_i971.MidnightManager>(),
+        gh<_i276.StoreService>(),
       ),
     );
-    gh.lazySingleton<_i92.CatchupPopupManager>(
-      () => _i92.CatchupPopupManager(
-        gh<_i215.StoreService>(),
-        gh<_i1045.CatchupManager>(),
-        gh<_i127.FeedsManager>(),
+    gh.lazySingleton<_i725.AutoAdvanceManager>(
+      () => _i725.AutoAdvanceManager(
+        gh<_i598.AppLifecycleManager>(),
+        gh<_i138.FeedsAdvanceManager>(),
+        gh<_i971.MidnightManager>(),
       ),
     );
-    gh.lazySingleton<_i583.FeedTapManager>(
-      () => _i583.FeedTapManager(
-        gh<_i186.BibleReaderLaunchManager>(),
-        gh<_i567.BibleReaderLinkManager>(),
+    gh.lazySingleton<_i448.AllDonePopupManager>(
+      () => _i448.AllDonePopupManager(
+        gh<_i276.StoreService>(),
+        gh<_i1062.CatchupManager>(),
+        gh<_i722.FeedsManager>(),
       ),
     );
-    gh.lazySingleton<_i864.ShareInManager>(
-      () => _i864.ShareInManager(
-        gh<_i977.AppService>(),
-        gh<_i1045.CatchupManager>(),
-        gh<_i127.FeedsManager>(),
+    gh.lazySingleton<_i963.CatchupPopupManager>(
+      () => _i963.CatchupPopupManager(
+        gh<_i276.StoreService>(),
+        gh<_i1062.CatchupManager>(),
+        gh<_i722.FeedsManager>(),
       ),
     );
-    gh.lazySingleton<_i175.ShareOutManager>(
-      () => _i175.ShareOutManager(
-        gh<_i977.AppService>(),
-        gh<_i1045.CatchupManager>(),
-        gh<_i127.FeedsManager>(),
+    gh.lazySingleton<_i741.ShareOutManager>(
+      () => _i741.ShareOutManager(
+        gh<_i983.AppService>(),
+        gh<_i1062.CatchupManager>(),
+        gh<_i722.FeedsManager>(),
       ),
     );
-    gh.singleton<_i950.HapticManager>(
-      () => _i950.HapticManager(
-        gh<_i527.DebounceManager>(),
-        gh<_i22.HapticService>(),
-        gh<_i914.HapticSetting>(),
-        gh<_i567.BibleReaderLinkManager>(),
-        gh<_i1033.BookListWheelState>(),
-        gh<_i451.CatchupSetting>(),
-        gh<_i1033.ChapterListWheelState>(),
-        gh<_i252.ChapterSplitSetting>(),
-        gh<_i583.FeedTapManager>(),
+    gh.singleton<_i1057.DeepLinkOutManager>(
+      () => _i1057.DeepLinkOutManager(
+        gh<_i90.JsonEncodingManager>(),
+        gh<_i741.ShareOutManager>(),
       ),
     );
-    gh.singleton<_i468.DeepLinkInManager>(
-      () => _i468.DeepLinkInManager(
-        gh<_i326.DeepLinkService>(),
-        gh<_i508.JsonEncodingManager>(),
-        gh<_i864.ShareInManager>(),
-        gh<_i942.ToastService>(),
+    gh.lazySingleton<_i400.ShareInManager>(
+      () => _i400.ShareInManager(
+        gh<_i983.AppService>(),
+        gh<_i1062.CatchupManager>(),
+        gh<_i722.FeedsManager>(),
+        gh<_i928.ReadingPlans>(),
       ),
     );
-    gh.singleton<_i768.DeepLinkOutManager>(
-      () => _i768.DeepLinkOutManager(
-        gh<_i508.JsonEncodingManager>(),
-        gh<_i175.ShareOutManager>(),
+    gh.singleton<_i351.DeepLinkInManager>(
+      () => _i351.DeepLinkInManager(
+        gh<_i343.DeepLinkService>(),
+        gh<_i90.JsonEncodingManager>(),
+        gh<_i400.ShareInManager>(),
+        gh<_i708.ToastService>(),
       ),
     );
     return this;
   }
 }
 
-class _$BibleReadersModule extends _i1070.BibleReadersModule {}
+class _$BibleReadersModule extends _i163.BibleReadersModule {}
 
-class _$ChapterSplittersModule extends _i1006.ChapterSplittersModule {}
-
-class _$ReadingListsModule extends _i823.ReadingListsModule {}
+class _$ReadingPlansModule extends _i928.ReadingPlansModule {}

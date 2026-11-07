@@ -1,6 +1,6 @@
-import 'package:bible_feed/manager/feed_store_manager.dart';
-import 'package:bible_feed/model/feed.dart';
-import 'package:bible_feed/service/store_service.dart';
+import 'package:bible_year/manager/feed_store_manager.dart';
+import 'package:bible_year/model/feed.dart';
+import 'package:bible_year/service/store_service.dart';
 import 'package:dartx/dartx.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mockito/annotations.dart';
@@ -21,40 +21,68 @@ void main() async {
     testee = FeedStoreManager(mockStoreService);
   });
 
-  group('loadState', () {
-    test('should load defaults if store is empty', () async {
-      final state = testee.load(rl1);
-      expect(state.bookKey, b0.key);
-      expect(state.chapter, 1);
-      expect(state.dateModified, null);
-      expect(state.isRead, false);
-      expect(state.verse, 1);
+  group('day', () {
+    test('should default to the first day', () {
+      expect(testee.loadDay(), 0);
     });
 
+    test('should load from store', () {
+      when(mockStoreService.get('day')).thenReturn(7);
+      expect(testee.loadDay(), 7);
+    });
 
-    test('should load from store if store is populated', () async {
-      when(mockStoreService.get('rl1.book')).thenReturn('b1');
-      when(mockStoreService.get('rl1.chapter')).thenReturn(2);
-      when(mockStoreService.get('rl1.dateModified')).thenReturn(yesterday);
-      when(mockStoreService.get('rl1.isRead')).thenReturn(true);
-      when(mockStoreService.get('rl1.verse')).thenReturn(3);
-      final state = testee.load(rl1);
-      expect(state.bookKey, b1.key);
-      expect(state.chapter, 2);
-      expect(state.dateModified, yesterday);
-      expect(state.isRead, true);
-      expect(state.verse, 3);
+    test('should save to store', () async {
+      await testee.saveDay(7);
+      verify(mockStoreService.set('day', 7)).called(1);
+    });
+
+    test('isSplit should default to whole chapters', () {
+      expect(testee.loadIsSplit(), false);
+    });
+
+    test('isSplit should load from and save to store', () async {
+      when(mockStoreService.get('day.isSplit')).thenReturn(true);
+      expect(testee.loadIsSplit(), true);
+      await testee.saveIsSplit(true);
+      verify(mockStoreService.set('day.isSplit', true)).called(1);
     });
   });
 
-  group('saveState', () {
-    test('should save to store', () async {
-      await testee.save(rl1, Feed(bookKey: b1.key, chapter: 2, dateModified: yesterday, isRead: true, verse: 3));
-      verify(mockStoreService.set('rl1.book', 'b1')).called(1);
-      verify(mockStoreService.set('rl1.chapter', 2)).called(1);
-      verify(mockStoreService.set('rl1.dateModified', yesterday)).called(1);
-      verify(mockStoreService.set('rl1.isRead', true)).called(1);
-      verify(mockStoreService.set('rl1.verse', 3)).called(1);
+  group('load', () {
+    test('should load defaults if store is empty', () async {
+      final state = testee.load(r2);
+      expect(state.bookKey, b1.key);
+      expect(state.chapter, 2);
+      expect(state.dateModified, null);
+      expect(state.isRead, false);
+      expect(state.verse, 6);
     });
+
+    test('should load from store if store is populated', () async {
+      when(mockStoreService.get('b1.2.6.dateModified')).thenReturn(yesterday);
+      when(mockStoreService.get('b1.2.6.isRead')).thenReturn(true);
+      final state = testee.load(r2);
+      expect(state.dateModified, yesterday);
+      expect(state.isRead, true);
+    });
+  });
+
+  group('save', () {
+    test('should save to store', () async {
+      await testee.save(r2, Feed(bookKey: b1.key, chapter: 2, verse: 6, dateModified: yesterday, isRead: true));
+      verify(mockStoreService.set('b1.2.6.dateModified', yesterday)).called(1);
+      verify(mockStoreService.set('b1.2.6.isRead', true)).called(1);
+    });
+
+    test('should remove a null dateModified', () async {
+      await testee.save(r2, Feed(bookKey: b1.key, chapter: 2, verse: 6));
+      verify(mockStoreService.remove('b1.2.6.dateModified')).called(1);
+    });
+  });
+
+  test('clear should remove from store', () async {
+    await testee.clear(r2);
+    verify(mockStoreService.remove('b1.2.6.dateModified')).called(1);
+    verify(mockStoreService.remove('b1.2.6.isRead')).called(1);
   });
 }

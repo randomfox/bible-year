@@ -1,4 +1,4 @@
-import 'package:bible_feed/injectable.dart';
+import 'package:bible_year/injectable.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
 
@@ -9,29 +9,28 @@ Future runSmokeTest() async {
     IntegrationTestWidgetsFlutterBinding.ensureInitialized();
     await configureDependencies(environment: 'integration_test');
     await t.startApp();
-    await t.tapAllLists();
+    await t.tapAllFeeds();
     expectText('All done'); // onboarding should happen
     await t.dismissPopup();
-    await t.tapByKey('mat');
+    await t.tapByKey(readingKey(0));
     expectNotInteractiveByKey('all_done_fab');
-    await t.tapByKey('mat');
+    await t.tapByKey(readingKey(0));
     expectNoText('All done'); // onboarding should not happen
-    expectChapters(1);
+    expectDay(1);
     await t.tapAllDoneFab();
     await t.tapAdvanceNow();
-    expectChapters(2);
-    await t.tapAllLists();
+    expectDay(2);
+    await t.tapAllFeeds();
     expectNoText('All done'); // onboarding should not happen
     await t.tapAllDoneFab();
     await t.tapAdvanceNow();
-    expectChapters(3);
-    await t.tapByKey('gos');
+    expectDay(3);
+    await t.tapByKey('day_header');
     await t.scrollToLastBook(); // subsequent t.pump breaks!?
     await t.scrollToLastChapter();
     await t.pumpAndSettle();
     await t.tapText('Update');
     await t.pumpAndSettle();
-    expectBookAndChapter('John', 21);
-    expectChapters(3, count: 9);
+    expectNoText('Day 3 of 365');
   });
 }

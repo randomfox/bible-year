@@ -1,9 +1,9 @@
-import 'package:bible_feed/manager/bible_reader_launch_manager.dart';
-import 'package:bible_feed/manager/debounce_manager.dart';
-import 'package:bible_feed/model/bible_reader.dart';
-import 'package:bible_feed/model/feed.dart';
-import 'package:bible_feed/service/platform_service.dart';
-import 'package:bible_feed/service/url_launch_service.dart';
+import 'package:bible_year/manager/bible_reader_launch_manager.dart';
+import 'package:bible_year/manager/debounce_manager.dart';
+import 'package:bible_year/model/bible_reader.dart';
+import 'package:bible_year/model/feed.dart';
+import 'package:bible_year/service/platform_service.dart';
+import 'package:bible_year/service/url_launch_service.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mockito/annotations.dart';

@@ -32,7 +32,7 @@ class AllDonePopupManager extends PopupManager {
 
   @override
   String getText() {
-    final allDoneAdvanceText = '\n\nLists will automatically advance at midnight or you can advance them now.';
+    final allDoneAdvanceText = '\n\nThe next day\'s reading will automatically start at midnight or you can start it now.';
     final allDoneText = 'You are now up to date, feeding and growing in the word of God!$allDoneAdvanceText';
     final catchupAdvanceText = '\n\nAdvance now to catch up.';
     final catchupText = 'You have ${_catchupManager.chaptersToRead} more chapters to read today!$catchupAdvanceText';

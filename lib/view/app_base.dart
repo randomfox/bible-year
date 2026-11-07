@@ -21,7 +21,7 @@ class AppBase extends StatelessWidget {
       child: MaterialApp(
         debugShowCheckedModeBanner: true,
         navigatorObservers: [sl<HapticManager>()],
-        title: 'Bible Feed',
+        title: 'Bible Year',
         themeMode: .system,
         theme: theme(Brightness.light),
         darkTheme: theme(Brightness.dark),

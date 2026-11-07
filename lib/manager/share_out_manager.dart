@@ -16,6 +16,8 @@ class ShareOutManager {
   // BEWARE! changing these field names will break share across versions
   String getJson() =>
       ShareDto(
+        isSplit: _feedsManager.isSplit,
+        day: _feedsManager.day,
         feedList: _feedsManager.feedManagers.map((f) => f.feed).toList(),
         version: _appService.version,
         virtualAllDoneDate: _catchupManager.virtualAllDoneDate,

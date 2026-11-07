@@ -1,7 +1,7 @@
 import 'package:injectable/injectable.dart';
 
 import '../model/feed.dart';
-import '../model/reading_list.dart';
+import '../model/reading.dart';
 import '../service/store_service.dart';
 
 @lazySingleton
@@ -10,24 +10,39 @@ class FeedStoreManager {
 
   FeedStoreManager(this._storeService);
 
-  Feed load(ReadingList readingList) {
-    const defaultChapter = 1;
-    const defaultVerse = 1;
+  static const _dayStoreKey = 'day';
+  static const _isSplitStoreKey = 'day.isSplit'; // the plan that the stored day belongs to
 
+  Future<void> clear(Reading reading) async {
+    await _storeService.remove('${reading.key}.isRead');
+    await _storeService.remove('${reading.key}.dateModified');
+  }
+
+  Feed load(Reading reading) {
     return Feed(
-      bookKey: _storeService.get('${readingList.key}.book') ?? readingList[0].key,
-      chapter: _storeService.get('${readingList.key}.chapter') ?? defaultChapter,
-      verse: _storeService.get('${readingList.key}.verse') ?? defaultVerse,
-      isRead: _storeService.get('${readingList.key}.isRead') ?? false,
-      dateModified: _storeService.get('${readingList.key}.dateModified'),
+      bookKey: reading.book.key,
+      chapter: reading.chapter,
+      verse: reading.verse,
+      isRead: _storeService.get('${reading.key}.isRead') ?? false,
+      dateModified: _storeService.get('${reading.key}.dateModified'),
     );
   }
 
-  Future<void> save(ReadingList readingList, Feed state) async {
-    await _storeService.set('${readingList.key}.book', state.bookKey);
-    await _storeService.set('${readingList.key}.chapter', state.chapter);
-    await _storeService.set('${readingList.key}.verse', state.verse);
-    await _storeService.set('${readingList.key}.isRead', state.isRead);
-    await _storeService.set('${readingList.key}.dateModified', state.dateModified);
+  int loadDay() => _storeService.get(_dayStoreKey) ?? 0;
+
+  bool loadIsSplit() => _storeService.get(_isSplitStoreKey) ?? false;
+
+  Future<void> save(Reading reading, Feed state) async {
+    await _storeService.set('${reading.key}.isRead', state.isRead);
+    final dateModified = state.dateModified;
+    if (dateModified == null) {
+      await _storeService.remove('${reading.key}.dateModified'); // can be null after a share
+    } else {
+      await _storeService.set('${reading.key}.dateModified', dateModified);
+    }
   }
+
+  Future<void> saveDay(int day) => _storeService.set(_dayStoreKey, day);
+
+  Future<void> saveIsSplit(bool isSplit) => _storeService.set(_isSplitStoreKey, isSplit);
 }

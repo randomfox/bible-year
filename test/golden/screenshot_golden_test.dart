@@ -5,17 +5,16 @@ library;
 // They are resized and moved to fastlane by external scripts.
 
 import 'package:alchemist/alchemist.dart';
-import 'package:bible_feed/injectable.dart';
-import 'package:bible_feed/manager/catchup_manager.dart';
-import 'package:bible_feed/manager/feeds_manager.dart';
-import 'package:bible_feed/manager/midnight_manager.dart';
-import 'package:bible_feed/manager/stub/stub_midnight_manager.dart';
-import 'package:bible_feed/model/catchup_setting.dart';
-import 'package:bible_feed/model/chapter_split_setting.dart';
-import 'package:bible_feed/service/date_time_service.dart';
-import 'package:bible_feed/service/platform_service.dart';
-import 'package:bible_feed/service/stub/stub_date_time_service.dart';
-import 'package:bible_feed/view/app_base.dart';
+import 'package:bible_year/injectable.dart';
+import 'package:bible_year/manager/catchup_manager.dart';
+import 'package:bible_year/manager/feeds_manager.dart';
+import 'package:bible_year/manager/midnight_manager.dart';
+import 'package:bible_year/manager/stub/stub_midnight_manager.dart';
+import 'package:bible_year/model/catchup_setting.dart';
+import 'package:bible_year/service/date_time_service.dart';
+import 'package:bible_year/service/platform_service.dart';
+import 'package:bible_year/service/stub/stub_date_time_service.dart';
+import 'package:bible_year/view/app_base.dart';
 import 'package:df_log/df_log.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -70,7 +69,7 @@ class Scenario {
 
 final scenarios = {
   const Scenario('home'),
-  const Scenario('bookChapterDialog', tapKey: 'ep2'),
+  const Scenario('bookChapterDialog', tapKey: 'day_header'),
   const Scenario('settings', tapKey: 'settingsIconButton'),
   const Scenario('catchup', setup: setupCatchup),
   const Scenario('allDone', setup: setupAllDone),
@@ -96,7 +95,6 @@ Future main() async {
   WidgetsApp.debugAllowBannerOverride = false; // hide the debug banner
 
   Device? lastDevice;
-  Helper.enableVerseScopes();
 
   for (final device in Device.values.where((d) => d.enabled)) {
     Log.info(device.name);
@@ -120,7 +118,6 @@ Future main() async {
           sl.unregister<PlatformService>();
           sl.registerSingleton(PlatformService(currentPlatform: targetPlatform));
           t.platformDispatcher.platformBrightnessTestValue = scenario.brightness;
-          sl<ChapterSplitSetting>().value = true;
           sl<CatchupSetting>().value = true;
           sl<CatchupManager>().reset();
           if (scenario.setup != null) scenario.setup!();

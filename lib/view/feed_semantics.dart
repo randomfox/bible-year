@@ -17,9 +17,9 @@ class FeedSemantics extends WatchingWidget {
     final feed = feedManager.feed;
     final isRead = feed.isRead;
 
-    final semanticsLabel = '${feedManager.book.name} chapter ${feed.chapter} is currently ${isRead ? 'read' : 'unread'}';
+    final semanticsLabel = '${feedManager.reading.name} is currently ${isRead ? 'read' : 'unread'}';
     final semanticsHint =
-        'Tap to ${brlm.isLinked && !isRead ? 'open Bible reader and' : ''} mark as ${isRead ? 'unread' : 'read'}. Long press to change the book and chapter.';
+        'Tap to ${brlm.isLinked && !isRead ? 'open Bible reader and' : ''} mark as ${isRead ? 'unread' : 'read'}. Long press to go to another day.';
 
     return Semantics(excludeSemantics: true, label: semanticsLabel, hint: semanticsHint, child: child);
   }

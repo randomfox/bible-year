@@ -2,10 +2,10 @@ import 'package:dartx/dartx.dart';
 import 'package:injectable/injectable.dart';
 
 import '../model/feed.dart';
+import '../model/reading_plan.dart';
 import '../model/share_dto.dart';
 import '../service/app_service.dart';
 import 'catchup_manager.dart';
-import 'feed_manager.dart';
 import 'feeds_manager.dart';
 
 @lazySingleton
@@ -13,37 +13,30 @@ class ShareInManager {
   final AppService _appService;
   final CatchupManager _catchupManager;
   final FeedsManager _feedsManager;
+  final ReadingPlans _readingPlans;
 
-  ShareInManager(this._appService, this._catchupManager, this._feedsManager);
+  ShareInManager(this._appService, this._catchupManager, this._feedsManager, this._readingPlans);
 
-  void _validateFeedList(List<Feed> feedList) {
-    for (var index = 0; index < feedList.length; index++) {
-      final incomingFeed = feedList[index];
-      final readingList = _feedsManager.feedManagers[index].readingList;
-      final isKnownBook = readingList.any((book) => book.key == incomingFeed.bookKey);
-      if (!isKnownBook) {
-        throw Exception('The QR-code contains an unknown book key "${incomingFeed.bookKey}" for ${readingList.name}.');
-      }
+  void _validate(ReadingPlan readingPlan, int day, List<Feed> feedList, String help) {
+    if (day < 0 || day >= readingPlan.dayCount) {
+      throw Exception('The QR-code contains an invalid day ${day + 1}. $help');
+    }
 
-      final chapterCount = readingList.getBook(incomingFeed.bookKey).chapterCount;
+    final readings = readingPlan.readingsOn(day);
+    if (feedList.length != readings.length) {
+      throw Exception('Expected ${readings.length} readings in the QR-code but got ${feedList.length}. $help');
+    }
 
-      if (incomingFeed.chapter < 1 || incomingFeed.chapter > chapterCount) {
-        throw Exception(
-          'The QR-code contains an invalid chapter ${incomingFeed.chapter} for ${readingList.name}. '
-          'Expected chapter 1 to $chapterCount.',
-        );
-      }
-
-      if (incomingFeed.verse < 1) {
-        throw Exception(
-          'The QR-code contains an invalid verse ${incomingFeed.verse} for ${readingList.name}. Expected verse 1 or higher.',
-        );
+    for (final (index, feed) in feedList.indexed) {
+      final reading = readings[index];
+      if (feed.bookKey != reading.book.key || feed.chapter != reading.chapter || feed.verse != reading.verse) {
+        throw Exception('The QR-code does not match the reading ${reading.name} on day ${day + 1}. $help');
       }
     }
   }
 
   void sync(String? json) {
-    const help = 'Please ensure you are scanning a Bible Feed QR-code.';
+    const help = 'Please ensure you are scanning a Bible Year QR-code.';
 
     if (json == null || json.isEmpty) {
       throw Exception('No data was found. $help');
@@ -59,27 +52,21 @@ class ShareInManager {
 
     if (shareDto.version != _appService.version) {
       throw Exception(
-        'The Bible Feed versions must be identical. Please ensure Bible Feed is up to date on both devices.',
+        'The Bible Year versions must be identical. Please ensure Bible Year is up to date on both devices.',
       );
     }
 
-    final actualFeedsCount = shareDto.feedList.length;
-    final expectedFeedsCount = _feedsManager.feedManagers.length;
-    if (actualFeedsCount != expectedFeedsCount) {
-      throw Exception('Expected $expectedFeedsCount feeds in the QR-code but got $actualFeedsCount. $help');
-    }
-
-    _validateFeedList(shareDto.feedList);
+    _validate(_readingPlans.of(isSplit: shareDto.isSplit), shareDto.day, shareDto.feedList, help);
 
     _catchupManager.virtualAllDoneDate = shareDto.virtualAllDoneDate;
+    _feedsManager.setShared(isSplit: shareDto.isSplit, day: shareDto.day);
 
-    for (final (index, feed) in _feedsManager.feedManagers.indexed) {
-      feed.feed = shareDto.feedList[index];
+    for (final (index, feedManager) in _feedsManager.feedManagers.indexed) {
+      feedManager.feed = shareDto.feedList[index];
     }
 
     // touch the last modified feed to preserve lastModifiedDate
-    final latestBookKey = shareDto.feedList.maxBy((s) => s.dateModified ?? DateTime(1970))?.bookKey;
-    _feedsManager.feedManagers.firstOrNullWhere((FeedManager fm) => fm.book.key == latestBookKey)?.touch();
+    final latest = shareDto.feedList.maxBy((s) => s.dateModified ?? DateTime(1970));
+    _feedsManager.feedManagers.firstOrNullWhere((fm) => identical(fm.feed, latest))?.touch();
   }
 }
-

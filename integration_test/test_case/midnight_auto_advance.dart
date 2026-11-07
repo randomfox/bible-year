@@ -1,8 +1,8 @@
-import 'package:bible_feed/injectable.dart';
-import 'package:bible_feed/manager/midnight_manager.dart';
-import 'package:bible_feed/manager/stub/stub_midnight_manager.dart';
-import 'package:bible_feed/service/date_time_service.dart';
-import 'package:bible_feed/service/stub/stub_date_time_service.dart';
+import 'package:bible_year/injectable.dart';
+import 'package:bible_year/manager/midnight_manager.dart';
+import 'package:bible_year/manager/stub/stub_midnight_manager.dart';
+import 'package:bible_year/service/date_time_service.dart';
+import 'package:bible_year/service/stub/stub_date_time_service.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
 import 'package:watch_it/watch_it.dart';
@@ -18,14 +18,14 @@ Future runMidnightAdvanceTest() async {
     final stubMidnightManager = sl<MidnightManager>() as StubMidnightManager;
 
     await t.startApp();
-    await t.tapAllLists();
+    await t.tapAllFeeds();
     expectText('All done');
 
     stubDateTimeService.advance1day();
     stubMidnightManager.notify();
 
     await t.pumpAndSettle(); // must wait for async code to run
-    expectChapters(2);
+    expectDay(2);
     expectNoText('All done');
   });
 }
