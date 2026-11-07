@@ -39,5 +39,19 @@ Future runCatchupTest() async {
     await t.testCatchupPopup('1 day', readingsOn(3) + readingsOn(4));
     await t.testSettingManager(false);
     await t.testSettingManager(true);
+
+    /// test reading ahead earns days before falling behind
+    await t.setAllFeedsAsRead();
+    await t.tapAllDoneFab();
+    await t.tapAdvanceNow();
+    await t.setAllFeedsAsRead();
+    await t.tapAllDoneFab();
+    await t.tapAdvanceNow();
+    await t.advanceDay();
+    expectNotInteractiveByKey(catchupFabKey);
+    await t.advanceDay();
+    expectNotInteractiveByKey(catchupFabKey);
+    await t.advanceDay();
+    await t.testCatchupPopup('1 day', readingsOn(5) + readingsOn(6));
   });
 }

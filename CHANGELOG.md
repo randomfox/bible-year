@@ -3,6 +3,12 @@
 All notable changes to this project are documented here. Versions before 1.0.0 are of Bible Feed, from which this project is forked.
 
 
+## [1.1.2]
+
+### Changed
+- catch up counts reading ahead as credit, so each extra day read delays the first alert by a day
+
+
 ## [1.1.1]
 
 ### Changed

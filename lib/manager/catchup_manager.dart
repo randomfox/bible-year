@@ -34,7 +34,11 @@ class CatchupManager with ChangeNotifier {
     _appLifecycleManager.onResume(notifyListeners);
 
     _feedsAdvanceManager.addListener(() {
-      virtualAllDoneDate = isBehind ? virtualAllDoneDate + 1.days : _dateTimeService.now.date;
+      // every finished day counts, so reading ahead earns days before falling behind
+      final date = virtualAllDoneDate;
+      virtualAllDoneDate = _catchupSetting.value
+          ? DateTime(date.year, date.month, date.day + 1)
+          : _dateTimeService.now.date;
     });
 
     _catchupSetting.addListener(reset);

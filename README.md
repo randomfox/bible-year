@@ -2,7 +2,7 @@
 
 An Android and iOS app for reading the whole Bible in a year, with roughly the same number of words each day. The number of chapters varies from day to day, from part of a long chapter to a run of short psalms.
 
-Tap a reading to mark it read, optionally opening it in your Bible reader. When a day's readings are all read, the next day starts at midnight, or straight away if you choose. A missed day never skips ahead: the plan waits for you, and it starts over after day 365. Turn on Catch Up in the settings to be told how far behind the calendar you are, and use the share button to copy your progress to another device with a QR code.
+Tap a reading to mark it read, optionally opening it in your Bible reader. When a day's readings are all read, the next day starts at midnight, or straight away if you choose. A missed day never skips ahead: the plan waits for you, and it starts over after day 365. Turn on Catch Up in the settings to be told how far behind the calendar you are, with days read ahead counting in your favour, and use the share button to copy your progress to another device with a QR code.
 
 ## The plan
 

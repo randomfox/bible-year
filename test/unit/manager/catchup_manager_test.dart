@@ -217,6 +217,7 @@ void main() {
       [false, today - 2.days, 0, 0, 7, false, false],
       [false, today - 3.days, 0, 0, 7, false, false],
       [true, null, 0, 0, 7, false, false],
+      [true, today + 3.days, 0, 0, 7, false, false],
       [true, today, 0, 0, 7, false, false],
       [true, today - 1.days, 0, 0, 7, false, false],
       [true, today - 2.days, 1, 1, 17, true, false],
@@ -249,21 +250,43 @@ void main() {
   parameterizedTest(
     'FeedsAdvanceManager listener should advance virtualAllDoneDate and notifyListeners',
     [
-      [0.days, 0.days],
-      [1.days, 0.days],
-      [2.days, 1.days],
-      [3.days, 2.days],
+      [-1, -2], // already ahead, so the credit grows
+      [0, -1],
+      [1, 0],
+      [2, 1],
+      [3, 2],
     ],
-    (daysBehind, expectNewDaysBehind) {
+    (int daysAgo, int expectNewDaysAgo) {
       fakeStoreService.writes.clear();
-      fakeStoreService.values['virtualAllDoneDate'] = today - daysBehind;
+      fakeStoreService.values['virtualAllDoneDate'] = DateTime(today.year, today.month, today.day - daysAgo);
       fakeCatchupSetting.currentValue = true;
 
       fakeFeedsAdvanceManager.notifyListeners();
 
       expect(fakeStoreService.writes.single.key, 'virtualAllDoneDate');
-      expect(fakeStoreService.writes.single.value, today - expectNewDaysBehind);
+      expect(fakeStoreService.writes.single.value, DateTime(today.year, today.month, today.day - expectNewDaysAgo));
       expect(notified, isTrue);
     },
   );
+
+  test('FeedsAdvanceManager listener should use today when the setting is disabled, so no stale date is shared', () {
+    fakeStoreService.writes.clear();
+    fakeStoreService.values['virtualAllDoneDate'] = today - 3.days;
+    fakeCatchupSetting.currentValue = false;
+
+    fakeFeedsAdvanceManager.notifyListeners();
+
+    expect(fakeStoreService.writes.single.value, today);
+  });
+
+  test('FeedsAdvanceManager listener should add a calendar day across a daylight saving change', () {
+    fakeStoreService.values['virtualAllDoneDate'] = DateTime(2027, 3, 13); // the US clocks change on 14th March 2027
+    fakeCatchupSetting.currentValue = true;
+
+    fakeFeedsAdvanceManager.notifyListeners();
+    fakeFeedsAdvanceManager.notifyListeners();
+    fakeFeedsAdvanceManager.notifyListeners();
+
+    expect(fakeStoreService.values['virtualAllDoneDate'], DateTime(2027, 3, 16));
+  });
 }

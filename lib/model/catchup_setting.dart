@@ -14,5 +14,6 @@ class CatchupSetting extends Setting<bool> {
   String get title => 'Catch Up';
 
   @override
-  String get subtitle => 'Show an alert if you miss a day, to encourage you to get back on track.';
+  String get subtitle =>
+      'Show an alert if you fall behind, to encourage you to get back on track. Reading ahead earns days off.';
 }
