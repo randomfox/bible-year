@@ -3,6 +3,12 @@
 All notable changes to this project are documented here. Versions before 1.0.0 are of Bible Feed, from which this project is forked.
 
 
+## [1.2.0]
+
+### Added
+- Bible Reader as a bible reader app on Android, opening each reading in the Claude Translation or another installed translation. Readings are in KJV numbering, which Bible Reader converts to the translation's own, so in the Claude Translation Malachi 4 opens at Malachi 3:19
+
+
 ## [1.1.2]
 
 ### Changed

@@ -23,6 +23,20 @@ void main() {
 
   runTest(BookKeyExternaliser.identity, const {});
 
+  runTest(BookKeyExternaliser.bibleReader, const {
+    '1cr': '1ch',
+    '1jn': '1jo',
+    '2cr': '2ch',
+    '2jn': '2jo',
+    '3jn': '3jo',
+    'jhn': 'joh',
+    'obd': 'oba',
+    'php': 'phi',
+    'prv': 'pro',
+    'rth': 'rut',
+    'sos': 'sol',
+  });
+
   runTest(BookKeyExternaliser.blueLetter, const {
     '1cr': '1ch',
     '2cr': '2ch',

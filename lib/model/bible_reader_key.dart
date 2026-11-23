@@ -2,6 +2,7 @@
 enum BibleReaderKey {
   none,
   andBibleApp,
+  bibleReaderApp,
   blueLetterApp,
   blueLetterWeb,
   lifeBibleApp,

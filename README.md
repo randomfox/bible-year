@@ -29,6 +29,12 @@ To regenerate both plans in `lib/model/reading_plan_data.dart`, using a JSON Bib
 dart run tool/generate_reading_plan.dart en_kjv.json
 ```
 
+## Bible readers
+
+Choose a bible reader in the settings, and tapping a reading to mark it read also opens it there. The readers are Blue Letter Bible (app or web), Logos, Olive Tree and YouVersion, plus OpenBible and [Bible Reader](https://github.com/randomfox/bible-translation/tree/master/android) on Android and WeDevote on iOS. Bible Reader has the Claude Translation built in.
+
+The readings use KJV chapter and verse numbers, and so do the links that open them. Bible Reader converts them to the numbering of the translation you are reading. In most English translations that is the same reference. But the Claude Translation and the Hebrew & Greek texts follow the numbering of the Hebrew Bible and the SBL Greek New Testament, so some readings open at a different number from the one shown in Bible Year. For example, Malachi 4 opens at Malachi 3:19, Joel 3 at Joel 4:1, and Genesis 32 at verse 2. The text is the same. See [how Bible Reader's links work](https://github.com/randomfox/bible-translation/tree/master/android#opening-a-passage-from-another-app).
+
 ## Build
 
 This needs Flutter 3.47 or newer, and the Android SDK.

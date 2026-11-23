@@ -2,6 +2,7 @@ import 'package:dartx/dartx.dart';
 
 enum BookKeyExternaliser {
   identity([]),
+  bibleReader([..._ext0Keys, '1jo', '2jo', '3jo', 'joh', 'oba', 'phi', 'pro', 'rut', 'sol']),
   blueLetter([..._ext1Keys, 'jas', 'jde', 'sng']),
   logos([..._ext2Keys]),
   oliveTree([..._ext0Keys, 'jn', 'jde', 'ss']),
@@ -30,9 +31,11 @@ enum BookKeyExternaliser {
     'mrk': 'mar',
     'nam': 'nah',
     'oba': 'obd',
+    'phi': 'php',
     'pro': 'prv',
     'rut': 'rth',
     'sng': 'sos',
+    'sol': 'sos',
     'son': 'sos',
   };
 
