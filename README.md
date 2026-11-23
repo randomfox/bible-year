@@ -51,7 +51,7 @@ dart run build_runner build --delete-conflicting-outputs
 flutter build apk --release
 ```
 
-Without a release key, the APK is signed with your machine's debug key. That is fine for installing on your own devices. To use a release key, set the `signing` Gradle property as in `android/app/build.gradle`.
+Android only installs an update over the app if both are signed with the same key, and uninstalling the app to get past that deletes the reading progress. So build every release with the same key. To use one, add `signing=/path/to/file` to `android/local.properties` (or set the `ORG_GRADLE_PROJECT_signing` environment variable), where `/path/to/file.gradle` sets `android.buildTypes.release.signingConfig`. Without it, the APK is signed with your machine's debug key, which differs from one machine to the next.
 
 ## Licence and credits
 

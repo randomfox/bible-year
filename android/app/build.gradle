@@ -21,10 +21,11 @@ if (flutterVersionName == null) {
     flutterVersionName = '1.0'
 }
 
-// set by environment variable ORG_GRADLE_PROJECT_signing
-// println project.property("signing")
-if(project.hasProperty("signing") && new File(project.property("signing") + ".gradle").exists()) {
-  apply from: project.property("signing") + ".gradle";
+// the path of a .gradle file, without the extension, which sets the release signing config. Set by the
+// environment variable ORG_GRADLE_PROJECT_signing, or by `signing=` in android/local.properties
+def signing = project.findProperty("signing") ?: localProperties.getProperty("signing")
+if (signing != null && new File(signing + ".gradle").exists()) {
+  apply from: signing + ".gradle";
 }
 
 android {
@@ -71,7 +72,7 @@ android {
             // proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
             resValue "string", "app_name", "Bible Year"
             // without a release key from the signing property above, sign with the debug key so the APK can be installed
-            if (!project.hasProperty("signing")) signingConfig signingConfigs.debug
+            if (signing == null) signingConfig signingConfigs.debug
             shrinkResources true
             zipAlignEnabled true
         }
