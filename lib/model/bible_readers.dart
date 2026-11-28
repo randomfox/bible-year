@@ -46,7 +46,7 @@ abstract class BibleReadersModule {
       key: BibleReaderKey.bibleReaderApp,
       type: BibleReaderType.app,
       name: 'Bible Reader',
-      // https://github.com/randomfox/bible-translation/tree/master/android
+      // https://github.com/randomfox/bible-reader
       // Links are KJV references, like our readings, which Bible Reader maps to the numbering of the translation open,
       // so in the Claude Translation biblereader://mal/4 opens Malachi 3:19.
       urlTemplate: UrlTemplate('biblereader://BOOK/CHAPTER'),
